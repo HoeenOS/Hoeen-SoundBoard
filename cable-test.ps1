@@ -12,6 +12,9 @@ public class Std { public static string Get(int flow, int role) { IDev d; if (((
 '@
 function Standard($title) { "$title standard: speakers '$([Std]::Get(0,0))' / '$([Std]::Get(0,2))', microphone '$([Std]::Get(1,0))' / '$([Std]::Get(1,2))'" }
 $env:PATH = "C:\mingw64\bin;$env:PATH"
+Start-Service audiosrv, AudioEndpointBuilder; "audio: $((Get-Service audiosrv).Status)"
+foreach ($root in 'HKLM:', 'HKCU:') { foreach ($sub in '', '\NonPackaged') { $k = "$root\SOFTWARE\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\microphone$sub"
+  "microphone $root$sub : $((Get-ItemProperty $k -ErrorAction SilentlyContinue).Value)"; if (-not (Test-Path $k)) { New-Item -Force $k | Out-Null }; Set-ItemProperty $k Value Allow } }
 # another sound card first, so that there is a standard to keep
 curl.exe -fsSL -o u.zip https://github.com/unitra-ai/Unitra.Mic.Driver/releases/download/v0.2.0/UnitraMic-signed-x64.zip; Expand-Archive u.zip other; $inf = (Get-ChildItem other -Recurse -Filter *.inf | Select-Object -First 1).FullName; $inf
 $hw = (Select-String -Path $inf -Pattern '(?i)root\\[\w-]+' | Select-Object -First 1).Matches.Value; "hardware id $hw"
@@ -24,4 +27,7 @@ python -m pip install -q sounddevice numpy 2>&1 | Out-Null
 $env:REPO = "$pwd"; $w = Start-Process "$app\Sound Board.exe" -PassThru -RedirectStandardOutput out.txt -RedirectStandardError err.txt
 "window: $($w.WaitForExit(110000)) $($w.ExitCode)"; Get-Content out.txt; Get-Content err.txt | Where-Object { $_ -and $_ -notmatch 'baselines|Baselines|Gdk-' } | Select-Object -First 20
 Get-Content "$env:LOCALAPPDATA\hoeen-soundboard\virtual-microphone.log", "$env:LOCALAPPDATA\hoeen-soundboard\service.log"
+Get-Content rec.txt -ErrorAction SilentlyContinue | Select-Object -Last 5
 Ends 'after'; Standard 'after'
+Get-Process | Where-Object MainWindowTitle | ForEach-Object { "window: $($_.ProcessName) '$($_.MainWindowTitle)'" }
+Get-Content "$env:WINDIR\INF\setupapi.dev.log" | Select-String -Pattern 'vbaudio|vb-audio|sto:.*sign|signer|trust' | Select-Object -Last 25

@@ -28,7 +28,7 @@ foreach ($f in Get-ChildItem app\share\vb-cable\*.cat, other\*.cat, other\*.exe)
 $o = Get-ChildItem other -Recurse -Filter '*Setup*.exe' | Select-Object -First 1; if ($o) { $p = Start-Process $o.FullName '-i -h' -WorkingDirectory $o.DirectoryName -PassThru; "other setup ended: $($p.WaitForExit(60000)) $($p.ExitCode)" }
 Start-Sleep 3; Ends 'other speakers'; Standard 'other'
 $env:PATH = "C:\mingw64\bin;$env:PATH"; Push-Location build-aux\windows; (Get-Content virtual-microphone.rc) -notmatch 'ICON' | Set-Content v.rc
-windres -DVERSION_NUMBERS=1`,1`,1 v.rc r.o; g++ -std=c++17 -O2 -municode -mwindows -fno-exceptions -fno-rtti -static virtual-microphone.cpp r.o -o ..\..\app\bin\virtual-microphone.exe -lole32 -luuid -lshell32 -ladvapi32; Pop-Location
+& windres '-DVERSION_NUMBERS=1,1,1' v.rc r.o; g++ -std=c++17 -O2 -municode -mwindows -fno-exceptions -fno-rtti -static virtual-microphone.cpp r.o -o ..\..\app\bin\virtual-microphone.exe -lole32 -luuid -lshell32 -ladvapi32; Pop-Location
 $t = Get-Date; $p = Start-Process app\bin\virtual-microphone.exe -PassThru
 $ended = $p.WaitForExit(90000); "virtual-microphone: ended $ended, code $($p.ExitCode), $([int]((Get-Date) - $t).TotalSeconds) s"
 Get-Content "$env:LOCALAPPDATA\hoeen-soundboard\virtual-microphone.log"

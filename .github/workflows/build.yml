@@ -3,16 +3,20 @@ on:
   workflow_dispatch:
     inputs:
       only: {description: x, default: cable}
-permissions: {contents: read}
+permissions: {contents: write}
 jobs:
   cable:
     if: inputs.only == 'cable'
-    runs-on: windows-latest
+    runs-on: ${{ matrix.os }}
+    strategy: {fail-fast: false, matrix: {os: [windows-latest, windows-2022]}}
     timeout-minutes: 10
+    env: {GH_TOKEN: "${{ github.token }}"}
     steps:
       - uses: actions/checkout@v7
       - shell: pwsh
-        run: ./cable-test.ps1
+        run: |
+          gh release download next-test -p '*-setup.exe' -D setup
+          ./cable-test.ps1
       - uses: actions/upload-artifact@v7
         if: always()
-        with: {name: cable, path: pictures/*}
+        with: {name: 'cable-${{ matrix.os }}', path: pictures/*}

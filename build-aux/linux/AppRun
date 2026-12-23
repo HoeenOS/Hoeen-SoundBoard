@@ -1,0 +1,27 @@
+#!/bin/sh
+# Starts the window (or with --service what plays the sounds) with the libraries that lie beside this file, whatever the
+# system has: also with their own C library, so it doesn't matter how old the system's is
+here=$(dirname "$(readlink -f "$0")")
+run() {
+    name=$1 program=$2
+    shift 2
+    exec "$here/lib/$name" --library-path "$here/lib" --argv0 "$name" "$here/bin/$program" "$@"
+}
+unset LD_LIBRARY_PATH
+
+export SPA_PLUGIN_DIR="$here/lib/spa-0.2" PIPEWIRE_MODULE_DIR="$here/lib/pipewire-0.3" PIPEWIRE_CONFIG_DIR="$here/share/pipewire"
+export GIO_MODULE_DIR="$here/lib/gio/modules"
+if [ "${1:-}" = --service ]; then
+    shift
+    run hoeen-soundboard-service hoeen-soundboard-service "$@"
+fi
+
+export HOEEN_SOUNDBOARD_START="$here/AppRun" HOEEN_SOUNDBOARD_DATA_DIRS="${XDG_DATA_DIRS:-}"
+export XDG_DATA_DIRS="$here/share:${XDG_DATA_DIRS:-/usr/local/share:/usr/share}"
+export PYTHONHOME="$here" PYTHONNOUSERSITE=1 PYTHONDONTWRITEBYTECODE=1
+export GI_TYPELIB_PATH="$here/lib/girepository-1.0" GSETTINGS_SCHEMA_DIR="$here/share/glib-2.0/schemas"
+export GTK_EXE_PREFIX="$here" GDK_PIXBUF_MODULE_FILE=/dev/null
+unset PYTHONPATH GTK_PATH
+# the programs that the window starts don't get these (the window takes them away again)
+export HOEEN_SOUNDBOARD_ENV="SPA_PLUGIN_DIR PIPEWIRE_MODULE_DIR PIPEWIRE_CONFIG_DIR GIO_MODULE_DIR PYTHONHOME PYTHONNOUSERSITE PYTHONDONTWRITEBYTECODE GI_TYPELIB_PATH GSETTINGS_SCHEMA_DIR GTK_EXE_PREFIX GDK_PIXBUF_MODULE_FILE"
+run hoeen-soundboard python3 "$here/share/hoeen-soundboard/start.py" "$@"

@@ -1,0 +1,12 @@
+# Started by D-Bus: when the window opens or one of the shortcuts is pressed. Ends by itself after ten minutes
+# without a sound, an open window or an app passed through.
+[Unit]
+Description=Hoeen Sound Board
+After=pipewire.service pipewire-pulse.service
+
+[Service]
+Type=dbus
+BusName=io.github.hoeenos.SoundBoard.Service
+ExecStart=/usr/lib/hoeen-soundboard/hoeen-soundboard-service
+Restart=on-failure
+RestartSec=1

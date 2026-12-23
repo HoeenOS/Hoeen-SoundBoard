@@ -1,0 +1,703 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: hoeen-soundboard\n"
+"Report-Msgid-Bugs-To: \n"
+"Language: ko\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: hoeensoundboard/dialogs.py:31
+msgid "Press the keys: with Ctrl, Alt or Super, or a function or number pad key."
+msgstr "키를 누르세요: Ctrl, Alt 또는 Super와 함께, 또는 기능 키나 숫자 키패드 키."
+
+#: hoeensoundboard/dialogs.py:44 hoeensoundboard/dialogs.py:185
+#: hoeensoundboard/main.py:536
+msgid "Cancel"
+msgstr "취소"
+
+#: hoeensoundboard/dialogs.py:45 hoeensoundboard/main.py:358
+msgid "Remove"
+msgstr "제거"
+
+#: hoeensoundboard/dialogs.py:46
+msgid "Set"
+msgstr "설정"
+
+#: hoeensoundboard/dialogs.py:86
+msgid "This key alone would no longer type anything: add Ctrl, Alt or Super."
+msgstr "이 키만 쓰면 더 이상 글자가 입력되지 않습니다: Ctrl, Alt 또는 Super를 추가하세요."
+
+#: hoeensoundboard/dialogs.py:98
+#, python-brace-format
+msgid "Now plays “{sound}”: it loses this shortcut."
+msgstr "지금은 “{sound}” 재생에 쓰입니다: 그 사운드의 단축키가 해제됩니다."
+
+#: hoeensoundboard/dialogs.py:100
+msgid "Now stops all sounds: that loses this shortcut."
+msgstr "지금은 모든 사운드 정지에 쓰입니다: 그 단축키가 해제됩니다."
+
+#: hoeensoundboard/dialogs.py:110
+msgid "Where it plays, and how loud."
+msgstr "어디에서 얼마나 크게 재생할지."
+
+#: hoeensoundboard/dialogs.py:116
+msgid "On My Speakers"
+msgstr "내 스피커"
+
+#: hoeensoundboard/dialogs.py:117
+#, python-brace-format
+msgid "In {app}"
+msgstr "{app}"
+
+#: hoeensoundboard/dialogs.py:118
+msgid "In the App"
+msgstr "앱"
+
+#: hoeensoundboard/dialogs.py:118
+msgid "In the Apps"
+msgstr "앱"
+
+#: hoeensoundboard/dialogs.py:121
+msgid "Done"
+msgstr "완료"
+
+#: hoeensoundboard/dialogs.py:132
+msgid "The Board’s Volume Again"
+msgstr "전체 음량으로 되돌리기"
+
+#: hoeensoundboard/dialogs.py:136
+msgid "Volume"
+msgstr "음량"
+
+#: hoeensoundboard/dialogs.py:178
+msgid "Sound from a Link"
+msgstr "링크에서 사운드 추가"
+
+#: hoeensoundboard/dialogs.py:178
+msgid "The sound of a video, saved as MP3 in this folder."
+msgstr "동영상의 소리를 이 폴더에 MP3로 저장합니다."
+
+#: hoeensoundboard/dialogs.py:186
+msgid "Download"
+msgstr "다운로드"
+
+#: hoeensoundboard/dialogs.py:207
+msgid "Downloading…"
+msgstr "다운로드 중…"
+
+#: hoeensoundboard/dialogs.py:216
+msgid "Downloaded"
+msgstr "다운로드했습니다"
+
+#: hoeensoundboard/dialogs.py:219 hoeensoundboard/update.py:121
+msgid "The download failed"
+msgstr "다운로드하지 못했습니다"
+
+#: hoeensoundboard/dialogs.py:225 hoeensoundboard/main.py:178
+msgid "Settings"
+msgstr "설정"
+
+#: hoeensoundboard/dialogs.py:230 hoeensoundboard/main.py:82
+msgid "Folders"
+msgstr "폴더"
+
+#: hoeensoundboard/dialogs.py:230
+msgid "Those that are on show up on the board."
+msgstr "켜진 폴더가 보드에 표시됩니다."
+
+#: hoeensoundboard/dialogs.py:237
+msgid "Playing"
+msgstr "재생"
+
+#: hoeensoundboard/dialogs.py:238
+msgid "Off: a new sound ends the one before"
+msgstr "끔: 새 사운드가 이전 사운드를 멈춥니다"
+
+#: hoeensoundboard/dialogs.py:238
+msgid "Several Sounds at Once"
+msgstr "여러 사운드 동시 재생"
+
+#: hoeensoundboard/dialogs.py:240
+msgid "One Volume for Both"
+msgstr "둘 다 같은 음량으로"
+
+#: hoeensoundboard/dialogs.py:240
+msgid "The speakers and the app"
+msgstr "스피커와 앱"
+
+#: hoeensoundboard/dialogs.py:242
+msgid "Several Apps"
+msgstr "여러 앱"
+
+#: hoeensoundboard/dialogs.py:242
+msgid "The sounds can go into more than one app"
+msgstr "사운드를 둘 이상의 앱으로 보낼 수 있습니다"
+
+#: hoeensoundboard/dialogs.py:247 hoeensoundboard/dialogs.py:249
+msgid "Shortcuts"
+msgstr "단축키"
+
+#: hoeensoundboard/dialogs.py:248
+msgid "They work in every window, also while this one is closed."
+msgstr "이 창이 닫혀 있어도 모든 창에서 작동합니다."
+
+#: hoeensoundboard/dialogs.py:250
+msgid "Only the Open Folder’s"
+msgstr "열린 폴더의 단축키만"
+
+#: hoeensoundboard/dialogs.py:251
+msgid "The same keys can then play another sound in every folder"
+msgstr "같은 키로 폴더마다 다른 사운드를 재생할 수 있습니다"
+
+#: hoeensoundboard/dialogs.py:252 hoeensoundboard/dialogs.py:255
+#: hoeensoundboard/main.py:623
+msgid "Stop All Sounds"
+msgstr "모든 사운드 정지"
+
+#: hoeensoundboard/dialogs.py:260
+msgid "Start with the Computer"
+msgstr "컴퓨터와 함께 시작"
+
+#: hoeensoundboard/dialogs.py:261
+msgid "The shortcuts then work without opening this window first"
+msgstr "이 창을 먼저 열지 않아도 단축키가 작동합니다"
+
+#: hoeensoundboard/dialogs.py:267
+msgid "General"
+msgstr "일반"
+
+#: hoeensoundboard/dialogs.py:269
+msgid "Deleted Sounds Go to the Trash"
+msgstr "삭제한 사운드를 휴지통으로 이동"
+
+#: hoeensoundboard/dialogs.py:275
+msgid "Microphone"
+msgstr "마이크"
+
+#: hoeensoundboard/dialogs.py:277
+msgid "the app"
+msgstr "앱"
+
+#: hoeensoundboard/dialogs.py:278
+#, python-brace-format
+msgid "Takes keyboard and fan out of your voice, the sounds stay whole. Turn it off in {app} then: its own removes sounds too."
+msgstr "목소리에서 키보드와 팬 소리를 없애고 사운드는 그대로 둡니다. 이때 {app}의 소음 제거는 끄세요: 사운드까지 지웁니다."
+
+#: hoeensoundboard/dialogs.py:281
+msgid "Send My Voice Too"
+msgstr "내 목소리도 보내기"
+
+#: hoeensoundboard/dialogs.py:281
+msgid "The app hears your microphone together with the sounds"
+msgstr "앱이 마이크와 사운드를 함께 듣습니다"
+
+#: hoeensoundboard/dialogs.py:283 hoeensoundboard/dialogs.py:285
+msgid "Noise Suppression"
+msgstr "소음 제거"
+
+#: hoeensoundboard/dialogs.py:288
+msgid "Mute the Microphone"
+msgstr "마이크 음소거"
+
+#: hoeensoundboard/dialogs.py:288
+msgid "While a sound plays"
+msgstr "사운드가 재생되는 동안"
+
+#: hoeensoundboard/dialogs.py:293
+#, python-brace-format
+msgid "System ({language})"
+msgstr "시스템 ({language})"
+
+#: hoeensoundboard/dialogs.py:295
+msgid "Language"
+msgstr "언어"
+
+#: hoeensoundboard/dialogs.py:308
+msgid "Updates"
+msgstr "업데이트"
+
+#: hoeensoundboard/dialogs.py:309
+#, python-brace-format
+msgid "Version {version}"
+msgstr "버전 {version}"
+
+#: hoeensoundboard/dialogs.py:312
+msgid "Updates come with the system"
+msgstr "업데이트는 시스템과 함께 제공됩니다"
+
+#: hoeensoundboard/dialogs.py:319
+msgid "Check Now"
+msgstr "지금 확인"
+
+#: hoeensoundboard/dialogs.py:319 hoeensoundboard/main.py:595
+msgid "Update"
+msgstr "업데이트"
+
+#: hoeensoundboard/dialogs.py:321
+msgid "Checking…"
+msgstr "확인 중…"
+
+#: hoeensoundboard/dialogs.py:322 hoeensoundboard/main.py:593
+#, python-brace-format
+msgid "Version {version} is available"
+msgstr "버전 {version}을(를) 사용할 수 있습니다"
+
+#: hoeensoundboard/dialogs.py:323
+msgid "Up to date"
+msgstr "최신 버전입니다"
+
+#: hoeensoundboard/dialogs.py:328
+msgid "Check for Updates Automatically"
+msgstr "업데이트 자동 확인"
+
+#: hoeensoundboard/dialogs.py:329
+msgid "Once a day, on GitHub"
+msgstr "하루에 한 번, GitHub에서"
+
+#: hoeensoundboard/dialogs.py:346
+msgid "Add Folders…"
+msgstr "폴더 추가…"
+
+#: hoeensoundboard/dialogs.py:358
+msgid "not there now"
+msgstr "지금은 없음"
+
+#: hoeensoundboard/dialogs.py:361
+msgid "Remove from This List"
+msgstr "이 목록에서 제거"
+
+#: hoeensoundboard/dialogs.py:388
+msgid "The noise suppression could not be changed"
+msgstr "소음 제거를 변경하지 못했습니다"
+
+#: hoeensoundboard/dialogs.py:393
+msgid "Set…"
+msgstr "설정…"
+
+#: hoeensoundboard/main.py:27
+msgid "Name A–Z"
+msgstr "이름 A–Z"
+
+#: hoeensoundboard/main.py:27
+msgid "Name Z–A"
+msgstr "이름 Z–A"
+
+#: hoeensoundboard/main.py:27
+msgid "Newest First"
+msgstr "최신순"
+
+#: hoeensoundboard/main.py:27
+msgid "Oldest First"
+msgstr "오래된순"
+
+#: hoeensoundboard/main.py:48 hoeensoundboard/main.py:622
+msgid "Sound Board"
+msgstr "사운드보드"
+
+#: hoeensoundboard/main.py:63 hoeensoundboard/main.py:229
+msgid "Search"
+msgstr "검색"
+
+#: hoeensoundboard/main.py:73
+msgid "Add Folder"
+msgstr "폴더 추가"
+
+#: hoeensoundboard/main.py:87
+msgid "More"
+msgstr "더 보기"
+
+#: hoeensoundboard/main.py:91
+msgid "Stop All Sounds (Ctrl+.)"
+msgstr "모든 사운드 정지 (Ctrl+.)"
+
+#: hoeensoundboard/main.py:108
+msgid "Open Folder"
+msgstr "폴더 열기"
+
+#: hoeensoundboard/main.py:171 hoeensoundboard/main.py:269
+msgid "Add Sounds…"
+msgstr "사운드 추가…"
+
+#: hoeensoundboard/main.py:173
+msgid "Sound from a Link…"
+msgstr "링크에서 사운드 추가…"
+
+#: hoeensoundboard/main.py:174
+msgid "Open Folder in Files"
+msgstr "파일에서 폴더 열기"
+
+#: hoeensoundboard/main.py:175 hoeensoundboard/main.py:356
+msgid "Look for New Sounds"
+msgstr "새 사운드 찾기"
+
+#: hoeensoundboard/main.py:207 hoeensoundboard/main.py:233
+msgid "Favorites"
+msgstr "즐겨찾기"
+
+#: hoeensoundboard/main.py:244
+msgid "As Pads"
+msgstr "패드로 보기"
+
+#: hoeensoundboard/main.py:244
+msgid "As a List"
+msgstr "목록으로 보기"
+
+#: hoeensoundboard/main.py:269
+msgid "Add Folder…"
+msgstr "폴더 추가…"
+
+#: hoeensoundboard/main.py:273
+msgid "No Sounds Found"
+msgstr "사운드를 찾을 수 없음"
+
+#: hoeensoundboard/main.py:273
+msgid "No sound in your folders has this name."
+msgstr "폴더에 이 이름의 사운드가 없습니다."
+
+#: hoeensoundboard/main.py:275
+msgid "Add one with sounds (MP3, WAV or FLAC), or turn one on in the settings."
+msgstr "사운드(MP3, WAV, FLAC)가 있는 폴더를 추가하거나 설정에서 켜세요."
+
+#: hoeensoundboard/main.py:275
+msgid "No Folder"
+msgstr "폴더 없음"
+
+#: hoeensoundboard/main.py:277
+msgid "Add one with sounds (MP3, WAV or FLAC). Its subfolders are added too."
+msgstr "사운드(MP3, WAV, FLAC)가 있는 폴더를 추가하세요. 하위 폴더도 함께 추가됩니다."
+
+#: hoeensoundboard/main.py:279
+msgid "Choose some (MP3, WAV or FLAC), or drop them here: they are copied into this folder."
+msgstr "파일(MP3, WAV, FLAC)을 고르거나 여기에 끌어다 놓으세요: 이 폴더로 복사됩니다."
+
+#: hoeensoundboard/main.py:279
+msgid "No Sounds Yet"
+msgstr "아직 사운드가 없음"
+
+#: hoeensoundboard/main.py:281
+msgid "No Favorites"
+msgstr "즐겨찾기 없음"
+
+#: hoeensoundboard/main.py:281
+msgid "Right-click a sound to add it to the favorites."
+msgstr "사운드를 마우스 오른쪽 버튼으로 눌러 즐겨찾기에 추가하세요."
+
+#: hoeensoundboard/main.py:350
+msgid "Move Down"
+msgstr "아래로 이동"
+
+#: hoeensoundboard/main.py:350
+msgid "Move Up"
+msgstr "위로 이동"
+
+#: hoeensoundboard/main.py:355
+msgid "Open in Files"
+msgstr "파일에서 열기"
+
+#: hoeensoundboard/main.py:357
+msgid "Turn Off"
+msgstr "끄기"
+
+#: hoeensoundboard/main.py:363
+#, python-brace-format
+msgid "“{folder}” is off, turn it on again in the settings"
+msgstr "“{folder}” 폴더가 꺼졌습니다. 설정에서 다시 켤 수 있습니다"
+
+#: hoeensoundboard/main.py:380
+#, python-brace-format
+msgid "“{folder}” removed, its files are still there"
+msgstr "“{folder}” 폴더를 제거했습니다. 파일은 그대로 있습니다"
+
+#: hoeensoundboard/main.py:383
+msgid "Add Folders with Sounds"
+msgstr "사운드가 있는 폴더 추가"
+
+#: hoeensoundboard/main.py:410
+msgid "On the board already"
+msgstr "이미 보드에 있습니다"
+
+#: hoeensoundboard/main.py:449
+msgid "Only MP3, WAV and FLAC files can be played"
+msgstr "MP3, WAV, FLAC 파일만 재생할 수 있습니다"
+
+#: hoeensoundboard/main.py:449
+msgid "Open a folder first"
+msgstr "먼저 폴더를 여세요"
+
+#: hoeensoundboard/main.py:459
+msgid "Sounds (MP3, WAV, FLAC)"
+msgstr "사운드 (MP3, WAV, FLAC)"
+
+#: hoeensoundboard/main.py:464
+msgid "Add"
+msgstr "추가"
+
+#: hoeensoundboard/main.py:464
+msgid "Add Sounds"
+msgstr "사운드 추가"
+
+#: hoeensoundboard/main.py:487
+#, python-brace-format
+msgid "“{sound}” is in the folder already"
+msgstr "“{sound}”은(는) 이미 폴더에 있습니다"
+
+#: hoeensoundboard/main.py:534
+#, python-brace-format
+msgid "Delete “{sound}”?"
+msgstr "“{sound}”을(를) 삭제할까요?"
+
+#: hoeensoundboard/main.py:535
+msgid "Its file goes to the trash."
+msgstr "파일이 휴지통으로 이동합니다."
+
+#: hoeensoundboard/main.py:535
+msgid "Its file is deleted for good."
+msgstr "파일이 완전히 삭제됩니다."
+
+#: hoeensoundboard/main.py:537
+msgid "Delete"
+msgstr "삭제"
+
+#: hoeensoundboard/main.py:566
+msgid "The shortcuts are turned off in GNOME Shell"
+msgstr "GNOME Shell에서 단축키가 꺼져 있습니다"
+
+#: hoeensoundboard/main.py:567
+msgid "Turn On"
+msgstr "켜기"
+
+#: hoeensoundboard/main.py:569
+msgid "Log out and back in once, then the shortcuts work"
+msgstr "한 번 로그아웃했다가 다시 로그인하면 단축키가 작동합니다"
+
+#: hoeensoundboard/main.py:572
+msgid "For the shortcuts GNOME needs a small extension"
+msgstr "단축키를 쓰려면 GNOME에 작은 확장이 필요합니다"
+
+#: hoeensoundboard/main.py:573
+msgid "Install"
+msgstr "설치"
+
+#: hoeensoundboard/main.py:589
+#, python-brace-format
+msgid "Downloading the update… {percent} %"
+msgstr "업데이트 다운로드 중… {percent} %"
+
+#: hoeensoundboard/main.py:591
+msgid "Installing the update…"
+msgstr "업데이트 설치 중…"
+
+#: hoeensoundboard/main.py:622
+msgid "Open Sound Board"
+msgstr "사운드보드 열기"
+
+#: hoeensoundboard/main.py:623
+msgid "Quit"
+msgstr "종료"
+
+#: hoeensoundboard/player.py:23 hoeensoundboard/player.py:58
+msgid "Pause"
+msgstr "일시 정지"
+
+#: hoeensoundboard/player.py:30
+msgid "Position"
+msgstr "위치"
+
+#: hoeensoundboard/player.py:34
+msgid "Repeat"
+msgstr "반복"
+
+#: hoeensoundboard/player.py:37
+msgid "Stop"
+msgstr "정지"
+
+#: hoeensoundboard/player.py:58 hoeensoundboard/tile.py:113
+msgid "Play"
+msgstr "재생"
+
+#: hoeensoundboard/player.py:69
+msgid "The app that hears the sounds"
+msgstr "사운드를 듣는 앱"
+
+#: hoeensoundboard/player.py:85
+msgid "Speakers Only"
+msgstr "스피커만"
+
+#: hoeensoundboard/player.py:125 hoeensoundboard/player.py:148
+msgid "Play the Sounds Into"
+msgstr "사운드를 보낼 앱"
+
+#: hoeensoundboard/player.py:128
+#, python-brace-format
+msgid "{app} (not recording now)"
+msgstr "{app} (지금 녹음 중이 아님)"
+
+#: hoeensoundboard/player.py:135
+msgid "Apps show up here while they use the microphone: join a call first."
+msgstr "마이크를 사용하는 앱이 여기에 표시됩니다: 먼저 통화에 참여하세요."
+
+#: hoeensoundboard/player.py:139
+msgid "Also Send the Sound Of"
+msgstr "다음 앱의 소리도 보내기"
+
+#: hoeensoundboard/player.py:154
+#, python-brace-format
+msgid "In the app (Discord…) choose “{microphone}” as the microphone. Your voice goes with it."
+msgstr "앱(Discord 등)에서 마이크로 “{microphone}”을(를) 선택하세요. 목소리도 함께 전달됩니다."
+
+#: hoeensoundboard/player.py:157
+#, python-brace-format
+msgid "For the sounds to reach a call, this computer needs a virtual cable. {cable} is free."
+msgstr "사운드를 통화로 보내려면 이 컴퓨터에 가상 케이블이 필요합니다. {cable}은(는) 무료입니다."
+
+#: hoeensoundboard/player.py:159
+#, python-brace-format
+msgid "Get {cable}"
+msgstr "{cable} 받기"
+
+#: hoeensoundboard/player.py:193
+msgid "Volume on the speakers"
+msgstr "스피커 음량"
+
+#: hoeensoundboard/player.py:194
+msgid "Volume in the app"
+msgstr "앱 음량"
+
+#: hoeensoundboard/player.py:195
+msgid "On the speakers"
+msgstr "스피커"
+
+#: hoeensoundboard/service.py:15
+msgid "The sound could not be played"
+msgstr "사운드를 재생하지 못했습니다"
+
+#: hoeensoundboard/service.py:16
+msgid "The position could not be changed"
+msgstr "위치를 변경하지 못했습니다"
+
+#: hoeensoundboard/service.py:17
+msgid "The sound could not be paused"
+msgstr "사운드를 일시 정지하지 못했습니다"
+
+#: hoeensoundboard/service.py:18
+msgid "The sound could not be repeated"
+msgstr "사운드를 반복하지 못했습니다"
+
+#: hoeensoundboard/service.py:19
+msgid "The sound could not be resumed"
+msgstr "사운드를 이어서 재생하지 못했습니다"
+
+#: hoeensoundboard/service.py:20
+msgid "The sound could not be sent to the app"
+msgstr "사운드를 앱으로 보내지 못했습니다"
+
+#: hoeensoundboard/service.py:21
+msgid "The sound’s file is gone"
+msgstr "사운드 파일이 없어졌습니다"
+
+#: hoeensoundboard/service.py:22
+msgid "The folder does not exist"
+msgstr "폴더가 존재하지 않습니다"
+
+#: hoeensoundboard/service.py:23
+msgid "The folder is gone"
+msgstr "폴더가 없어졌습니다"
+
+#: hoeensoundboard/service.py:24
+msgid "The shortcut could not be set"
+msgstr "단축키를 설정하지 못했습니다"
+
+#: hoeensoundboard/service.py:25
+msgid "The app’s sound could not be passed through"
+msgstr "앱의 소리를 전달하지 못했습니다"
+
+#: hoeensoundboard/service.py:26
+msgid "The file could not be deleted"
+msgstr "파일을 삭제하지 못했습니다"
+
+#: hoeensoundboard/service.py:27
+msgid "The microphone could not be muted"
+msgstr "마이크를 음소거하지 못했습니다"
+
+#: hoeensoundboard/service.py:28
+msgid "The volume could not be set"
+msgstr "음량을 설정하지 못했습니다"
+
+#: hoeensoundboard/service.py:29
+msgid "There is nothing to play the sound on"
+msgstr "사운드를 재생할 장치가 없습니다"
+
+#: hoeensoundboard/service.py:30
+msgid "This sound is turned off everywhere"
+msgstr "이 사운드는 모든 곳에서 꺼져 있습니다"
+
+#: hoeensoundboard/service.py:31
+msgid "This sound only plays in the app, and that is not in a call"
+msgstr "이 사운드는 앱에서만 재생되는데, 앱이 통화 중이 아닙니다"
+
+#: hoeensoundboard/service.py:124
+msgid "The app"
+msgstr "앱"
+
+#: hoeensoundboard/service.py:125
+#, python-brace-format
+msgid "{app} is not recording: played on the speakers only"
+msgstr "{app}이(가) 녹음 중이 아님: 스피커로만 재생했습니다"
+
+#: hoeensoundboard/service.py:127
+msgid "Something went wrong"
+msgstr "문제가 발생했습니다"
+
+#: hoeensoundboard/tile.py:22
+#, python-brace-format
+msgid "Num {digit}"
+msgstr "Num {digit}"
+
+#: hoeensoundboard/tile.py:46
+msgid "Not on My Speakers"
+msgstr "내 스피커에서는 재생 안 함"
+
+#: hoeensoundboard/tile.py:47
+msgid "Not in the App"
+msgstr "앱에서는 재생 안 함"
+
+#: hoeensoundboard/tile.py:114
+msgid "Add to Favorites"
+msgstr "즐겨찾기에 추가"
+
+#: hoeensoundboard/tile.py:114
+msgid "Remove from Favorites"
+msgstr "즐겨찾기에서 제거"
+
+#: hoeensoundboard/tile.py:115
+msgid "Shortcut…"
+msgstr "단축키…"
+
+#: hoeensoundboard/tile.py:116
+msgid "Volume and Output…"
+msgstr "음량 및 출력…"
+
+#: hoeensoundboard/tile.py:117
+msgid "Delete…"
+msgstr "삭제…"
+
+#: hoeensoundboard/tile.py:117
+msgid "Show in Files"
+msgstr "파일에서 보기"
+
+#: hoeensoundboard/update.py:72
+msgid "GitHub can’t be reached"
+msgstr "GitHub에 연결할 수 없습니다"
+
+#: hoeensoundboard/update.py:93 hoeensoundboard/update.py:126
+msgid "The update can’t be verified"
+msgstr "업데이트를 확인할 수 없습니다"
+
+#: hoeensoundboard/update.py:114
+msgid "The update could not be installed"
+msgstr "업데이트를 설치하지 못했습니다"
+
+#: hoeensoundboard/update.py:200
+msgid "Not installed: it needs your password"
+msgstr "설치되지 않음: 비밀번호가 필요합니다"

@@ -1,0 +1,19 @@
+# Off until it is switched on in the settings of Hoeen Sound Board (systemctl --user enable --now)
+[Unit]
+Description=Microphone without noise (Hoeen Sound Board)
+After=pipewire.service pipewire-session-manager.service
+BindsTo=pipewire.service
+
+[Service]
+ExecStart=/usr/bin/pipewire -c /usr/share/hoeen-soundboard/clean-microphone.conf
+Restart=on-failure
+Slice=session.slice
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+NoNewPrivileges=yes
+RestrictNamespaces=yes
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+
+[Install]
+WantedBy=pipewire.service

@@ -1,0 +1,9 @@
+{
+  "uuid": "soundboard-hoeen@hoeenos",
+  "name": "Sound Board Hoeen",
+  "description": "The keyboard shortcuts of Hoeen Sound Board, in every window (games and full screen too), also while its window is closed.",
+  "shell-version": [
+    "51"
+  ],
+  "url": "https://github.com/HoeenOS/Hoeen"
+}

@@ -1,0 +1,4 @@
+[D-BUS Service]
+Name=io.github.hoeenos.SoundBoard.Service
+Exec=/usr/lib/hoeen-soundboard/hoeen-soundboard-service
+SystemdService=hoeen-soundboard.service

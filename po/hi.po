@@ -1,0 +1,703 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: hoeen-soundboard\n"
+"Report-Msgid-Bugs-To: \n"
+"Language: hi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: hoeensoundboard/dialogs.py:31
+msgid "Press the keys: with Ctrl, Alt or Super, or a function or number pad key."
+msgstr "कुंजियाँ दबाएँ: Ctrl, Alt या Super के साथ, या कोई फ़ंक्शन या नंबर पैड कुंजी।"
+
+#: hoeensoundboard/dialogs.py:44 hoeensoundboard/dialogs.py:185
+#: hoeensoundboard/main.py:536
+msgid "Cancel"
+msgstr "रद्द करें"
+
+#: hoeensoundboard/dialogs.py:45 hoeensoundboard/main.py:358
+msgid "Remove"
+msgstr "हटाएँ"
+
+#: hoeensoundboard/dialogs.py:46
+msgid "Set"
+msgstr "सेट करें"
+
+#: hoeensoundboard/dialogs.py:86
+msgid "This key alone would no longer type anything: add Ctrl, Alt or Super."
+msgstr "यह कुंजी अकेले फिर कुछ टाइप नहीं करेगी: Ctrl, Alt या Super जोड़ें।"
+
+#: hoeensoundboard/dialogs.py:98
+#, python-brace-format
+msgid "Now plays “{sound}”: it loses this shortcut."
+msgstr "अभी “{sound}” बजाती है: उसका यह शॉर्टकट हट जाएगा।"
+
+#: hoeensoundboard/dialogs.py:100
+msgid "Now stops all sounds: that loses this shortcut."
+msgstr "अभी सभी ध्वनियाँ रोकती है: उसका यह शॉर्टकट हट जाएगा।"
+
+#: hoeensoundboard/dialogs.py:110
+msgid "Where it plays, and how loud."
+msgstr "यह कहाँ बजे, और कितनी तेज़।"
+
+#: hoeensoundboard/dialogs.py:116
+msgid "On My Speakers"
+msgstr "मेरे स्पीकर पर"
+
+#: hoeensoundboard/dialogs.py:117
+#, python-brace-format
+msgid "In {app}"
+msgstr "{app} में"
+
+#: hoeensoundboard/dialogs.py:118
+msgid "In the App"
+msgstr "ऐप में"
+
+#: hoeensoundboard/dialogs.py:118
+msgid "In the Apps"
+msgstr "ऐप्स में"
+
+#: hoeensoundboard/dialogs.py:121
+msgid "Done"
+msgstr "हो गया"
+
+#: hoeensoundboard/dialogs.py:132
+msgid "The Board’s Volume Again"
+msgstr "फिर से बोर्ड का वॉल्यूम"
+
+#: hoeensoundboard/dialogs.py:136
+msgid "Volume"
+msgstr "वॉल्यूम"
+
+#: hoeensoundboard/dialogs.py:178
+msgid "Sound from a Link"
+msgstr "लिंक से ध्वनि"
+
+#: hoeensoundboard/dialogs.py:178
+msgid "The sound of a video, saved as MP3 in this folder."
+msgstr "वीडियो की आवाज़, इस फ़ोल्डर में MP3 के रूप में सहेजी जाती है।"
+
+#: hoeensoundboard/dialogs.py:186
+msgid "Download"
+msgstr "डाउनलोड करें"
+
+#: hoeensoundboard/dialogs.py:207
+msgid "Downloading…"
+msgstr "डाउनलोड हो रहा है…"
+
+#: hoeensoundboard/dialogs.py:216
+msgid "Downloaded"
+msgstr "डाउनलोड हो गया"
+
+#: hoeensoundboard/dialogs.py:219 hoeensoundboard/update.py:121
+msgid "The download failed"
+msgstr "डाउनलोड विफल रहा"
+
+#: hoeensoundboard/dialogs.py:225 hoeensoundboard/main.py:178
+msgid "Settings"
+msgstr "सेटिंग्स"
+
+#: hoeensoundboard/dialogs.py:230 hoeensoundboard/main.py:82
+msgid "Folders"
+msgstr "फ़ोल्डर"
+
+#: hoeensoundboard/dialogs.py:230
+msgid "Those that are on show up on the board."
+msgstr "जो चालू हैं वे बोर्ड पर दिखते हैं।"
+
+#: hoeensoundboard/dialogs.py:237
+msgid "Playing"
+msgstr "प्लेबैक"
+
+#: hoeensoundboard/dialogs.py:238
+msgid "Off: a new sound ends the one before"
+msgstr "बंद: नई ध्वनि पिछली को रोक देती है"
+
+#: hoeensoundboard/dialogs.py:238
+msgid "Several Sounds at Once"
+msgstr "एक साथ कई ध्वनियाँ"
+
+#: hoeensoundboard/dialogs.py:240
+msgid "One Volume for Both"
+msgstr "दोनों के लिए एक वॉल्यूम"
+
+#: hoeensoundboard/dialogs.py:240
+msgid "The speakers and the app"
+msgstr "स्पीकर और ऐप"
+
+#: hoeensoundboard/dialogs.py:242
+msgid "Several Apps"
+msgstr "कई ऐप्स"
+
+#: hoeensoundboard/dialogs.py:242
+msgid "The sounds can go into more than one app"
+msgstr "ध्वनियाँ एक से अधिक ऐप में जा सकती हैं"
+
+#: hoeensoundboard/dialogs.py:247 hoeensoundboard/dialogs.py:249
+msgid "Shortcuts"
+msgstr "शॉर्टकट"
+
+#: hoeensoundboard/dialogs.py:248
+msgid "They work in every window, also while this one is closed."
+msgstr "ये हर विंडो में काम करते हैं, यह विंडो बंद होने पर भी।"
+
+#: hoeensoundboard/dialogs.py:250
+msgid "Only the Open Folder’s"
+msgstr "केवल खुले फ़ोल्डर के"
+
+#: hoeensoundboard/dialogs.py:251
+msgid "The same keys can then play another sound in every folder"
+msgstr "तब वही कुंजियाँ हर फ़ोल्डर में अलग ध्वनि बजा सकती हैं"
+
+#: hoeensoundboard/dialogs.py:252 hoeensoundboard/dialogs.py:255
+#: hoeensoundboard/main.py:623
+msgid "Stop All Sounds"
+msgstr "सभी ध्वनियाँ रोकें"
+
+#: hoeensoundboard/dialogs.py:260
+msgid "Start with the Computer"
+msgstr "कंप्यूटर के साथ शुरू करें"
+
+#: hoeensoundboard/dialogs.py:261
+msgid "The shortcuts then work without opening this window first"
+msgstr "तब शॉर्टकट इस विंडो को पहले खोले बिना काम करते हैं"
+
+#: hoeensoundboard/dialogs.py:267
+msgid "General"
+msgstr "सामान्य"
+
+#: hoeensoundboard/dialogs.py:269
+msgid "Deleted Sounds Go to the Trash"
+msgstr "हटाई गई ध्वनियाँ ट्रैश में जाएँ"
+
+#: hoeensoundboard/dialogs.py:275
+msgid "Microphone"
+msgstr "माइक्रोफ़ोन"
+
+#: hoeensoundboard/dialogs.py:277
+msgid "the app"
+msgstr "ऐप"
+
+#: hoeensoundboard/dialogs.py:278
+#, python-brace-format
+msgid "Takes keyboard and fan out of your voice, the sounds stay whole. Turn it off in {app} then: its own removes sounds too."
+msgstr "आपकी आवाज़ से कीबोर्ड और पंखे का शोर हटाता है, ध्वनियाँ पूरी रहती हैं। तब {app} वाला बंद कर दें: वह ध्वनियाँ भी हटा देता है।"
+
+#: hoeensoundboard/dialogs.py:281
+msgid "Send My Voice Too"
+msgstr "मेरी आवाज़ भी भेजें"
+
+#: hoeensoundboard/dialogs.py:281
+msgid "The app hears your microphone together with the sounds"
+msgstr "ऐप आपका माइक्रोफ़ोन ध्वनियों के साथ सुनता है"
+
+#: hoeensoundboard/dialogs.py:283 hoeensoundboard/dialogs.py:285
+msgid "Noise Suppression"
+msgstr "शोर दमन"
+
+#: hoeensoundboard/dialogs.py:288
+msgid "Mute the Microphone"
+msgstr "माइक्रोफ़ोन म्यूट करें"
+
+#: hoeensoundboard/dialogs.py:288
+msgid "While a sound plays"
+msgstr "जब कोई ध्वनि बज रही हो"
+
+#: hoeensoundboard/dialogs.py:293
+#, python-brace-format
+msgid "System ({language})"
+msgstr "सिस्टम ({language})"
+
+#: hoeensoundboard/dialogs.py:295
+msgid "Language"
+msgstr "भाषा"
+
+#: hoeensoundboard/dialogs.py:308
+msgid "Updates"
+msgstr "अपडेट"
+
+#: hoeensoundboard/dialogs.py:309
+#, python-brace-format
+msgid "Version {version}"
+msgstr "संस्करण {version}"
+
+#: hoeensoundboard/dialogs.py:312
+msgid "Updates come with the system"
+msgstr "अपडेट सिस्टम के साथ आते हैं"
+
+#: hoeensoundboard/dialogs.py:319
+msgid "Check Now"
+msgstr "अभी जाँचें"
+
+#: hoeensoundboard/dialogs.py:319 hoeensoundboard/main.py:595
+msgid "Update"
+msgstr "अपडेट करें"
+
+#: hoeensoundboard/dialogs.py:321
+msgid "Checking…"
+msgstr "जाँच हो रही है…"
+
+#: hoeensoundboard/dialogs.py:322 hoeensoundboard/main.py:593
+#, python-brace-format
+msgid "Version {version} is available"
+msgstr "संस्करण {version} उपलब्ध है"
+
+#: hoeensoundboard/dialogs.py:323
+msgid "Up to date"
+msgstr "नवीनतम है"
+
+#: hoeensoundboard/dialogs.py:328
+msgid "Check for Updates Automatically"
+msgstr "अपडेट अपने आप जाँचें"
+
+#: hoeensoundboard/dialogs.py:329
+msgid "Once a day, on GitHub"
+msgstr "दिन में एक बार, GitHub पर"
+
+#: hoeensoundboard/dialogs.py:346
+msgid "Add Folders…"
+msgstr "फ़ोल्डर जोड़ें…"
+
+#: hoeensoundboard/dialogs.py:358
+msgid "not there now"
+msgstr "अभी मौजूद नहीं"
+
+#: hoeensoundboard/dialogs.py:361
+msgid "Remove from This List"
+msgstr "इस सूची से हटाएँ"
+
+#: hoeensoundboard/dialogs.py:388
+msgid "The noise suppression could not be changed"
+msgstr "शोर दमन बदला नहीं जा सका"
+
+#: hoeensoundboard/dialogs.py:393
+msgid "Set…"
+msgstr "सेट करें…"
+
+#: hoeensoundboard/main.py:27
+msgid "Name A–Z"
+msgstr "नाम A–Z"
+
+#: hoeensoundboard/main.py:27
+msgid "Name Z–A"
+msgstr "नाम Z–A"
+
+#: hoeensoundboard/main.py:27
+msgid "Newest First"
+msgstr "नए पहले"
+
+#: hoeensoundboard/main.py:27
+msgid "Oldest First"
+msgstr "पुराने पहले"
+
+#: hoeensoundboard/main.py:48 hoeensoundboard/main.py:622
+msgid "Sound Board"
+msgstr "साउंड बोर्ड"
+
+#: hoeensoundboard/main.py:63 hoeensoundboard/main.py:229
+msgid "Search"
+msgstr "खोजें"
+
+#: hoeensoundboard/main.py:73
+msgid "Add Folder"
+msgstr "फ़ोल्डर जोड़ें"
+
+#: hoeensoundboard/main.py:87
+msgid "More"
+msgstr "और"
+
+#: hoeensoundboard/main.py:91
+msgid "Stop All Sounds (Ctrl+.)"
+msgstr "सभी ध्वनियाँ रोकें (Ctrl+.)"
+
+#: hoeensoundboard/main.py:108
+msgid "Open Folder"
+msgstr "फ़ोल्डर खोलें"
+
+#: hoeensoundboard/main.py:171 hoeensoundboard/main.py:269
+msgid "Add Sounds…"
+msgstr "ध्वनियाँ जोड़ें…"
+
+#: hoeensoundboard/main.py:173
+msgid "Sound from a Link…"
+msgstr "लिंक से ध्वनि…"
+
+#: hoeensoundboard/main.py:174
+msgid "Open Folder in Files"
+msgstr "फ़ोल्डर को फ़ाइलें में खोलें"
+
+#: hoeensoundboard/main.py:175 hoeensoundboard/main.py:356
+msgid "Look for New Sounds"
+msgstr "नई ध्वनियाँ खोजें"
+
+#: hoeensoundboard/main.py:207 hoeensoundboard/main.py:233
+msgid "Favorites"
+msgstr "पसंदीदा"
+
+#: hoeensoundboard/main.py:244
+msgid "As Pads"
+msgstr "पैड के रूप में"
+
+#: hoeensoundboard/main.py:244
+msgid "As a List"
+msgstr "सूची के रूप में"
+
+#: hoeensoundboard/main.py:269
+msgid "Add Folder…"
+msgstr "फ़ोल्डर जोड़ें…"
+
+#: hoeensoundboard/main.py:273
+msgid "No Sounds Found"
+msgstr "कोई ध्वनि नहीं मिली"
+
+#: hoeensoundboard/main.py:273
+msgid "No sound in your folders has this name."
+msgstr "आपके फ़ोल्डरों में इस नाम की कोई ध्वनि नहीं है।"
+
+#: hoeensoundboard/main.py:275
+msgid "Add one with sounds (MP3, WAV or FLAC), or turn one on in the settings."
+msgstr "ध्वनियों वाला एक फ़ोल्डर जोड़ें (MP3, WAV या FLAC), या सेटिंग्स में कोई चालू करें।"
+
+#: hoeensoundboard/main.py:275
+msgid "No Folder"
+msgstr "कोई फ़ोल्डर नहीं"
+
+#: hoeensoundboard/main.py:277
+msgid "Add one with sounds (MP3, WAV or FLAC). Its subfolders are added too."
+msgstr "ध्वनियों वाला एक फ़ोल्डर जोड़ें (MP3, WAV या FLAC)। उसके सबफ़ोल्डर भी जुड़ जाते हैं।"
+
+#: hoeensoundboard/main.py:279
+msgid "Choose some (MP3, WAV or FLAC), or drop them here: they are copied into this folder."
+msgstr "कुछ चुनें (MP3, WAV या FLAC), या यहाँ छोड़ें: वे इस फ़ोल्डर में कॉपी हो जाती हैं।"
+
+#: hoeensoundboard/main.py:279
+msgid "No Sounds Yet"
+msgstr "अभी कोई ध्वनि नहीं"
+
+#: hoeensoundboard/main.py:281
+msgid "No Favorites"
+msgstr "कोई पसंदीदा नहीं"
+
+#: hoeensoundboard/main.py:281
+msgid "Right-click a sound to add it to the favorites."
+msgstr "पसंदीदा में जोड़ने के लिए ध्वनि पर राइट-क्लिक करें।"
+
+#: hoeensoundboard/main.py:350
+msgid "Move Down"
+msgstr "नीचे ले जाएँ"
+
+#: hoeensoundboard/main.py:350
+msgid "Move Up"
+msgstr "ऊपर ले जाएँ"
+
+#: hoeensoundboard/main.py:355
+msgid "Open in Files"
+msgstr "फ़ाइलें में खोलें"
+
+#: hoeensoundboard/main.py:357
+msgid "Turn Off"
+msgstr "बंद करें"
+
+#: hoeensoundboard/main.py:363
+#, python-brace-format
+msgid "“{folder}” is off, turn it on again in the settings"
+msgstr "“{folder}” बंद है, सेटिंग्स में फिर से चालू करें"
+
+#: hoeensoundboard/main.py:380
+#, python-brace-format
+msgid "“{folder}” removed, its files are still there"
+msgstr "“{folder}” हटाया गया, उसकी फ़ाइलें अब भी मौजूद हैं"
+
+#: hoeensoundboard/main.py:383
+msgid "Add Folders with Sounds"
+msgstr "ध्वनियों वाले फ़ोल्डर जोड़ें"
+
+#: hoeensoundboard/main.py:410
+msgid "On the board already"
+msgstr "पहले से बोर्ड पर है"
+
+#: hoeensoundboard/main.py:449
+msgid "Only MP3, WAV and FLAC files can be played"
+msgstr "केवल MP3, WAV और FLAC फ़ाइलें चलाई जा सकती हैं"
+
+#: hoeensoundboard/main.py:449
+msgid "Open a folder first"
+msgstr "पहले कोई फ़ोल्डर खोलें"
+
+#: hoeensoundboard/main.py:459
+msgid "Sounds (MP3, WAV, FLAC)"
+msgstr "ध्वनियाँ (MP3, WAV, FLAC)"
+
+#: hoeensoundboard/main.py:464
+msgid "Add"
+msgstr "जोड़ें"
+
+#: hoeensoundboard/main.py:464
+msgid "Add Sounds"
+msgstr "ध्वनियाँ जोड़ें"
+
+#: hoeensoundboard/main.py:487
+#, python-brace-format
+msgid "“{sound}” is in the folder already"
+msgstr "“{sound}” पहले से फ़ोल्डर में है"
+
+#: hoeensoundboard/main.py:534
+#, python-brace-format
+msgid "Delete “{sound}”?"
+msgstr "“{sound}” हटाएँ?"
+
+#: hoeensoundboard/main.py:535
+msgid "Its file goes to the trash."
+msgstr "इसकी फ़ाइल ट्रैश में जाती है।"
+
+#: hoeensoundboard/main.py:535
+msgid "Its file is deleted for good."
+msgstr "इसकी फ़ाइल हमेशा के लिए हट जाती है।"
+
+#: hoeensoundboard/main.py:537
+msgid "Delete"
+msgstr "हटाएँ"
+
+#: hoeensoundboard/main.py:566
+msgid "The shortcuts are turned off in GNOME Shell"
+msgstr "शॉर्टकट GNOME Shell में बंद हैं"
+
+#: hoeensoundboard/main.py:567
+msgid "Turn On"
+msgstr "चालू करें"
+
+#: hoeensoundboard/main.py:569
+msgid "Log out and back in once, then the shortcuts work"
+msgstr "एक बार लॉग आउट करके फिर लॉग इन करें, तब शॉर्टकट काम करेंगे"
+
+#: hoeensoundboard/main.py:572
+msgid "For the shortcuts GNOME needs a small extension"
+msgstr "शॉर्टकट के लिए GNOME को एक छोटे एक्सटेंशन की ज़रूरत है"
+
+#: hoeensoundboard/main.py:573
+msgid "Install"
+msgstr "इंस्टॉल करें"
+
+#: hoeensoundboard/main.py:589
+#, python-brace-format
+msgid "Downloading the update… {percent} %"
+msgstr "अपडेट डाउनलोड हो रहा है… {percent} %"
+
+#: hoeensoundboard/main.py:591
+msgid "Installing the update…"
+msgstr "अपडेट इंस्टॉल हो रहा है…"
+
+#: hoeensoundboard/main.py:622
+msgid "Open Sound Board"
+msgstr "साउंड बोर्ड खोलें"
+
+#: hoeensoundboard/main.py:623
+msgid "Quit"
+msgstr "बंद करें"
+
+#: hoeensoundboard/player.py:23 hoeensoundboard/player.py:58
+msgid "Pause"
+msgstr "रोकें"
+
+#: hoeensoundboard/player.py:30
+msgid "Position"
+msgstr "स्थिति"
+
+#: hoeensoundboard/player.py:34
+msgid "Repeat"
+msgstr "दोहराएँ"
+
+#: hoeensoundboard/player.py:37
+msgid "Stop"
+msgstr "बंद करें"
+
+#: hoeensoundboard/player.py:58 hoeensoundboard/tile.py:113
+msgid "Play"
+msgstr "चलाएँ"
+
+#: hoeensoundboard/player.py:69
+msgid "The app that hears the sounds"
+msgstr "वह ऐप जो ध्वनियाँ सुनता है"
+
+#: hoeensoundboard/player.py:85
+msgid "Speakers Only"
+msgstr "केवल स्पीकर"
+
+#: hoeensoundboard/player.py:125 hoeensoundboard/player.py:148
+msgid "Play the Sounds Into"
+msgstr "ध्वनियाँ यहाँ चलाएँ"
+
+#: hoeensoundboard/player.py:128
+#, python-brace-format
+msgid "{app} (not recording now)"
+msgstr "{app} (अभी रिकॉर्ड नहीं कर रहा)"
+
+#: hoeensoundboard/player.py:135
+msgid "Apps show up here while they use the microphone: join a call first."
+msgstr "ऐप्स यहाँ तब दिखते हैं जब वे माइक्रोफ़ोन इस्तेमाल करते हैं: पहले किसी कॉल में शामिल हों।"
+
+#: hoeensoundboard/player.py:139
+msgid "Also Send the Sound Of"
+msgstr "इसकी आवाज़ भी भेजें"
+
+#: hoeensoundboard/player.py:154
+#, python-brace-format
+msgid "In the app (Discord…) choose “{microphone}” as the microphone. Your voice goes with it."
+msgstr "ऐप (Discord…) में माइक्रोफ़ोन के रूप में “{microphone}” चुनें। आपकी आवाज़ साथ जाती है।"
+
+#: hoeensoundboard/player.py:157
+#, python-brace-format
+msgid "For the sounds to reach a call, this computer needs a virtual cable. {cable} is free."
+msgstr "ध्वनियाँ कॉल तक पहुँचें, इसके लिए इस कंप्यूटर को वर्चुअल केबल चाहिए। {cable} मुफ़्त है।"
+
+#: hoeensoundboard/player.py:159
+#, python-brace-format
+msgid "Get {cable}"
+msgstr "{cable} पाएँ"
+
+#: hoeensoundboard/player.py:193
+msgid "Volume on the speakers"
+msgstr "स्पीकर पर वॉल्यूम"
+
+#: hoeensoundboard/player.py:194
+msgid "Volume in the app"
+msgstr "ऐप में वॉल्यूम"
+
+#: hoeensoundboard/player.py:195
+msgid "On the speakers"
+msgstr "स्पीकर पर"
+
+#: hoeensoundboard/service.py:15
+msgid "The sound could not be played"
+msgstr "ध्वनि चलाई नहीं जा सकी"
+
+#: hoeensoundboard/service.py:16
+msgid "The position could not be changed"
+msgstr "स्थिति बदली नहीं जा सकी"
+
+#: hoeensoundboard/service.py:17
+msgid "The sound could not be paused"
+msgstr "ध्वनि रोकी नहीं जा सकी"
+
+#: hoeensoundboard/service.py:18
+msgid "The sound could not be repeated"
+msgstr "ध्वनि दोहराई नहीं जा सकी"
+
+#: hoeensoundboard/service.py:19
+msgid "The sound could not be resumed"
+msgstr "ध्वनि फिर शुरू नहीं की जा सकी"
+
+#: hoeensoundboard/service.py:20
+msgid "The sound could not be sent to the app"
+msgstr "ध्वनि ऐप को भेजी नहीं जा सकी"
+
+#: hoeensoundboard/service.py:21
+msgid "The sound’s file is gone"
+msgstr "ध्वनि की फ़ाइल अब नहीं है"
+
+#: hoeensoundboard/service.py:22
+msgid "The folder does not exist"
+msgstr "फ़ोल्डर मौजूद नहीं है"
+
+#: hoeensoundboard/service.py:23
+msgid "The folder is gone"
+msgstr "फ़ोल्डर अब नहीं है"
+
+#: hoeensoundboard/service.py:24
+msgid "The shortcut could not be set"
+msgstr "शॉर्टकट सेट नहीं किया जा सका"
+
+#: hoeensoundboard/service.py:25
+msgid "The app’s sound could not be passed through"
+msgstr "ऐप की आवाज़ आगे नहीं भेजी जा सकी"
+
+#: hoeensoundboard/service.py:26
+msgid "The file could not be deleted"
+msgstr "फ़ाइल हटाई नहीं जा सकी"
+
+#: hoeensoundboard/service.py:27
+msgid "The microphone could not be muted"
+msgstr "माइक्रोफ़ोन म्यूट नहीं किया जा सका"
+
+#: hoeensoundboard/service.py:28
+msgid "The volume could not be set"
+msgstr "वॉल्यूम सेट नहीं किया जा सका"
+
+#: hoeensoundboard/service.py:29
+msgid "There is nothing to play the sound on"
+msgstr "ध्वनि चलाने के लिए कुछ नहीं है"
+
+#: hoeensoundboard/service.py:30
+msgid "This sound is turned off everywhere"
+msgstr "यह ध्वनि हर जगह बंद है"
+
+#: hoeensoundboard/service.py:31
+msgid "This sound only plays in the app, and that is not in a call"
+msgstr "यह ध्वनि केवल ऐप में बजती है, और वह किसी कॉल में नहीं है"
+
+#: hoeensoundboard/service.py:124
+msgid "The app"
+msgstr "ऐप"
+
+#: hoeensoundboard/service.py:125
+#, python-brace-format
+msgid "{app} is not recording: played on the speakers only"
+msgstr "{app} रिकॉर्ड नहीं कर रहा: केवल स्पीकर पर चलाया गया"
+
+#: hoeensoundboard/service.py:127
+msgid "Something went wrong"
+msgstr "कुछ गड़बड़ हो गई"
+
+#: hoeensoundboard/tile.py:22
+#, python-brace-format
+msgid "Num {digit}"
+msgstr "Num {digit}"
+
+#: hoeensoundboard/tile.py:46
+msgid "Not on My Speakers"
+msgstr "मेरे स्पीकर पर नहीं"
+
+#: hoeensoundboard/tile.py:47
+msgid "Not in the App"
+msgstr "ऐप में नहीं"
+
+#: hoeensoundboard/tile.py:114
+msgid "Add to Favorites"
+msgstr "पसंदीदा में जोड़ें"
+
+#: hoeensoundboard/tile.py:114
+msgid "Remove from Favorites"
+msgstr "पसंदीदा से हटाएँ"
+
+#: hoeensoundboard/tile.py:115
+msgid "Shortcut…"
+msgstr "शॉर्टकट…"
+
+#: hoeensoundboard/tile.py:116
+msgid "Volume and Output…"
+msgstr "वॉल्यूम और आउटपुट…"
+
+#: hoeensoundboard/tile.py:117
+msgid "Delete…"
+msgstr "हटाएँ…"
+
+#: hoeensoundboard/tile.py:117
+msgid "Show in Files"
+msgstr "फ़ाइलें में दिखाएँ"
+
+#: hoeensoundboard/update.py:72
+msgid "GitHub can’t be reached"
+msgstr "GitHub से संपर्क नहीं हो सका"
+
+#: hoeensoundboard/update.py:93 hoeensoundboard/update.py:126
+msgid "The update can’t be verified"
+msgstr "अपडेट की पुष्टि नहीं हो सकती"
+
+#: hoeensoundboard/update.py:114
+msgid "The update could not be installed"
+msgstr "अपडेट इंस्टॉल नहीं हो सका"
+
+#: hoeensoundboard/update.py:200
+msgid "Not installed: it needs your password"
+msgstr "इंस्टॉल नहीं हुआ: आपका पासवर्ड चाहिए"

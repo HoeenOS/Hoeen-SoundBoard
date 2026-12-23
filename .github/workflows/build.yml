@@ -1,0 +1,118 @@
+# Every package on every push (kept as the run's artifacts); a tag v1.2.3 publishes them as a release, which is where the
+# app looks for its updates. By hand: Actions → Packages → Run workflow, all or one of them.
+name: Packages
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+    paths-ignore: ['**.md']
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      only:
+        description: 'What to build'
+        type: choice
+        options: [all, linux, rpm, windows, macos]
+        default: all
+
+permissions:
+  contents: read
+
+concurrency:
+  group: packages-${{ github.ref }}-${{ inputs.only }}
+  cancel-in-progress: true
+
+jobs:
+  container:
+    strategy:
+      fail-fast: false
+      matrix:
+        kind: ${{ fromJSON(inputs.only == 'macos' && '[]' || inputs.only && inputs.only != 'all' && format('["{0}"]', inputs.only) || '["linux", "rpm", "windows"]') }}
+    if: inputs.only != 'macos'
+    name: ${{ matrix.kind }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+      - name: The tag is the version
+        if: startsWith(github.ref, 'refs/tags/')
+        run: test "$GITHUB_REF_NAME" = "v$(cat VERSION)"
+      - name: Container
+        run: podman build -t builder build-aux/${{ matrix.kind }}
+      - name: Packages
+        run: |
+          mkdir dist
+          podman run --rm --network none -v "$PWD:/source:ro" -v "$PWD/dist:/dist" builder \
+              bash /source/build-aux/${{ matrix.kind }}/build.sh
+      - uses: actions/upload-artifact@v7
+        with:
+          name: ${{ matrix.kind }}
+          path: dist/*
+          if-no-files-found: error
+
+  windows-test:
+    needs: container
+    if: inputs.only == '' || inputs.only == 'all' || inputs.only == 'windows'
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          name: windows
+          path: dist
+      - name: Install, start, play, update, uninstall
+        shell: pwsh
+        run: ./build-aux/windows/test.ps1 dist pictures
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: pictures-windows
+          path: pictures/*
+
+  macos:
+    if: inputs.only == '' || inputs.only == 'all' || inputs.only == 'macos'
+    runs-on: macos-15
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+      - name: Build
+        run: build-aux/macos/build.sh dist
+      - uses: actions/upload-artifact@v7
+        with:
+          name: macos
+          path: dist/*
+          if-no-files-found: error
+      - name: Install, start, play
+        run: build-aux/macos/test.sh dist pictures
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: pictures-macos
+          path: pictures/*
+
+  release:
+    needs: [container, windows-test, macos]
+    if: startsWith(github.ref, 'refs/tags/')
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          path: dist
+          pattern: '{linux,rpm,windows,macos}'
+          merge-multiple: true
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=$(cat VERSION)
+          awk -v v="## $version" '$0 == v {on=1; next} /^## / {on=0} on' CHANGELOG.md > notes.md
+          test -s notes.md
+          (cd dist && sha256sum * > SHA256SUMS && cat SHA256SUMS)
+          # seen only when every file is there: the apps look for the newest release
+          gh release create "$GITHUB_REF_NAME" --draft --title "Hoeen Sound Board $version" --notes-file notes.md dist/*
+          gh release edit "$GITHUB_REF_NAME" --draft=false --latest

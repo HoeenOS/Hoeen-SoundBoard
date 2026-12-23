@@ -1,0 +1,4 @@
+# What build.sh needs to make the rpm. The oldest Fedora that is still cared for: its rpm runs on the newer ones too
+FROM registry.fedoraproject.org/fedora:44
+RUN dnf -y install --setopt=install_weak_deps=False cmake gcc-c++ gettext ninja-build python3 rpm-build glib2-devel \
+        pipewire-devel pulseaudio-libs-devel rnnoise-devel && dnf clean all

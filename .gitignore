@@ -1,0 +1,7 @@
+/locale/
+__pycache__/
+/dist/
+/build/
+*.pkg.tar.zst
+/build-aux/arch/pkg/
+/build-aux/arch/src/

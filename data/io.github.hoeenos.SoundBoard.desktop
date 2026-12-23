@@ -1,0 +1,26 @@
+[Desktop Entry]
+Name=Sound Board
+Name[ar]=لوحة الأصوات
+Name[de]=Soundboard
+Name[es]=Tablero de sonidos
+Name[fr]=Tableau de sons
+Name[hi]=साउंड बोर्ड
+Name[it]=Soundboard
+Name[ja]=サウンドボード
+Name[ko]=사운드보드
+Name[nl]=Geluidenbord
+Name[pl]=Tablica dźwięków
+Name[pt_BR]=Painel de sons
+Name[ru]=Панель звуков
+Name[tr]=Ses Panosu
+Name[zh_CN]=声音面板
+GenericName=Sound Board
+Comment=Play sounds with a click or a shortcut, on the speakers and into a call
+Comment[de]=Sounds per Klick oder Tastenkürzel abspielen, auf den Lautsprechern und in einen Anruf
+Exec=hoeen-soundboard
+Icon=io.github.hoeenos.SoundBoard
+Terminal=false
+Type=Application
+Categories=GNOME;GTK;AudioVideo;Audio;
+Keywords=sound;board;soundboard;hotkey;discord;soundux;meme;geräusch;klang;
+StartupNotify=true

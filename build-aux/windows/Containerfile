@@ -1,0 +1,19 @@
+# What the Windows version is built with, on Linux: a compiler for Windows, MSYS2's GTK and Python, and Wine to run
+# the installer's compiler and the tests
+FROM docker.io/library/archlinux:latest
+RUN printf '[multilib]\nInclude = /etc/pacman.d/mirrorlist\n' >> /etc/pacman.conf \
+ && pacman -Syu --noconfirm --needed cmake mingw-w64-gcc ninja pkgconf python wine xorg-server-xvfb \
+        libpulse pulseaudio imagemagick librsvg \
+ && pacman -Scc --noconfirm > /dev/null
+COPY msys2.conf msys2.gpg msys2-trusted /etc/msys2/
+RUN pacman-key --gpgdir /etc/pacman.d/msys2-gnupg --init \
+ && pacman-key --gpgdir /etc/pacman.d/msys2-gnupg --add /etc/msys2/msys2.gpg \
+ && cut -d: -f1 /etc/msys2/msys2-trusted | while read -r key; do \
+        pacman-key --gpgdir /etc/pacman.d/msys2-gnupg --lsign-key "$key"; done \
+ && gpg --homedir /etc/pacman.d/msys2-gnupg --import-ownertrust /etc/msys2/msys2-trusted \
+ && pacman-key --gpgdir /etc/pacman.d/msys2-gnupg --updatedb \
+ && mkdir -p /win/db \
+ && pacman --config /etc/msys2/msys2.conf --root /win --dbpath /win/db --noscriptlet --noconfirm -Sy \
+        mingw-w64-ucrt-x86_64-gtk4 mingw-w64-ucrt-x86_64-libadwaita mingw-w64-ucrt-x86_64-python-gobject \
+        mingw-w64-ucrt-x86_64-rnnoise mingw-w64-ucrt-x86_64-nsis \
+ && rm -rf /win/var/cache /var/cache/pacman/pkg/*

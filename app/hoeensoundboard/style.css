@@ -1,0 +1,83 @@
+/* Hoeen Sound Board: on top of the MacTahoe theme (libadwaita). The sounds are pads with the round, colored symbols
+   of Reminders' tiles; a pad fills with its color while its sound plays. */
+
+.board-title { font-size: 17px; font-weight: 700; margin-left: 6px; }
+.folder-icon { color: #0a84ff; }
+row:selected .folder-icon { color: inherit; }
+
+/* ---------- the pads ---------- */
+
+flowbox.board > flowboxchild { padding: 0; background: none; border-radius: 14px; }
+
+button.pad {
+  background-color: alpha(currentColor, 0.07);
+  background-image: none;
+  box-shadow: none;
+  border: none;
+  font-weight: 500;
+  transition: background-color 120ms ease-out;
+}
+button.pad:hover { background-color: alpha(currentColor, 0.12); }
+button.pad:active { background-color: alpha(currentColor, 0.2); }
+button.pad-tile { padding: 10px 12px 0 12px; border-radius: 14px; min-height: 94px; min-width: 116px; }
+button.pad-line { padding: 5px 10px 0 10px; border-radius: 9px; background-color: transparent; }
+button.pad-line:hover { background-color: alpha(currentColor, 0.08); }
+
+.pad-symbol {
+  -gtk-icon-size: 13px;
+  min-width: 28px;
+  min-height: 28px;
+  border-radius: 9999px;
+  color: white;
+}
+.pad-line .pad-symbol { min-width: 24px; min-height: 24px; -gtk-icon-size: 11px; }
+.pad-name { font-size: 14px; }
+.pad-tile .pad-name { font-weight: 600; }
+.pad-star { -gtk-icon-size: 12px; color: #ffd60a; }
+.pad-quiet { -gtk-icon-size: 14px; opacity: 0.55; }
+.pad-keys {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 6px;
+  border-radius: 6px;
+  background-color: alpha(currentColor, 0.1);
+}
+
+progressbar.pad-progress > trough { min-width: 0; min-height: 3px; background-color: alpha(white, 0.25); border: none; }
+progressbar.pad-progress > trough > progress { min-width: 0; min-height: 3px; background-color: white; border: none; }
+
+.pad-0 .pad-symbol, button.pad-0.playing { background-color: #ff453a; }
+.pad-1 .pad-symbol, button.pad-1.playing { background-color: #ff9f0a; }
+.pad-2 .pad-symbol, button.pad-2.playing { background-color: #30b050; }
+.pad-3 .pad-symbol, button.pad-3.playing { background-color: #0a84ff; }
+.pad-4 .pad-symbol, button.pad-4.playing { background-color: #bf5af2; }
+.pad-5 .pad-symbol, button.pad-5.playing { background-color: #ff375f; }
+.pad-6 .pad-symbol, button.pad-6.playing { background-color: #28a5bf; }
+.pad-7 .pad-symbol, button.pad-7.playing { background-color: #5e5ce6; }
+.pad-8 .pad-symbol, button.pad-8.playing { background-color: #ac8e68; }
+button.pad.playing { color: white; }
+button.pad.playing .pad-symbol { background-color: alpha(white, 0.25); }
+button.pad.playing .pad-star { color: white; }
+
+/* ---------- the bar below ---------- */
+
+.player { border-top: 1px solid alpha(currentColor, 0.1); }
+.volumes { padding: 6px 14px; }
+.playing-row { padding: 2px 10px 0 10px; }
+.playing-time { font-size: 12px; opacity: 0.6; font-feature-settings: "tnum"; }
+
+.outputs { padding: 6px; }
+.outputs-title { font-size: 12px; font-weight: 700; opacity: 0.55; margin-top: 4px; }
+.outputs-hint { font-size: 12px; opacity: 0.6; }
+
+/* ---------- the shortcut dialog ---------- */
+
+button.shortcut-keys {
+  font-size: 26px;
+  font-weight: 700;
+  padding: 14px;
+  border-radius: 12px;
+  background: alpha(currentColor, 0.08);
+  box-shadow: none;
+}
+.shortcut-hint { font-size: 12px; opacity: 0.7; min-height: 32px; }

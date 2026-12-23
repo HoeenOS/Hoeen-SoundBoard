@@ -1,0 +1,56 @@
+# Local package of this checkout: Hoeen Sound Board, a fork of Soundux: its window, its service in the background and
+# the GNOME Shell extension with the shortcuts. Built and installed by install.sh in the checkout's root.
+# It lives here and not in the root because makepkg works in a folder named src next to it, which in the root is the
+# service's source code.
+
+pkgname=hoeen-soundboard
+_basever=$(cat "$startdir/../../VERSION")
+pkgver=1.1.0
+pkgrel=1
+
+# RELEASE=1: the package for GitHub's releases, which looks for updates there. Otherwise the version grows with the newest
+# of this part's files (not this PKGBUILD, which makepkg writes the version into: a change of only it needs pkgrel raised)
+pkgver() {
+  local newest
+  [ -z "${RELEASE:-}" ] || { echo "$_basever"; return; }
+  newest=$(cd "$startdir/../.." && find . -type f -not -path './build-aux/*' -not -path '*/__pycache__/*' \
+             -not -path '*/.git/*' -not -path './.github/*' -not -path './dist/*' -not -path './locale/*' -printf '%T@\n' | sort -n | tail -1)
+  printf '%s.%s' "$_basever" "$(date -u -d "@${newest%.*}" +%Y%m%d.%H%M)"
+}
+
+pkgdesc="Sound board for the Hoeen desktop: plays sounds with a click or a shortcut, on the speakers and into calls"
+arch=(x86_64)
+url="https://github.com/HoeenOS/Hoeen-SoundBoard"
+license=(GPL-3.0-only)
+depends=(
+  gcc-libs
+  glib2
+  glibc
+  gtk4
+  libadwaita
+  libpipewire
+  libpulse
+  pipewire-pulse
+  python
+  python-gobject
+  rnnoise
+  wireplumber
+)
+makedepends=(cmake gettext)
+optdepends=(
+  'ffmpeg: sounds from a link'
+  'gnome-shell: the shortcuts'
+  'yt-dlp: sounds from a link'
+)
+options=(!debug)
+
+build() {
+  cmake -S "$startdir/../.." -B build -DCMAKE_BUILD_TYPE=None -DCMAKE_INSTALL_PREFIX=/usr -Wno-dev
+  cmake --build build
+}
+
+package() {
+  DESTDIR="$pkgdir" cmake --install build
+  "$startdir/../linux/files.sh" "$pkgdir/usr" ${RELEASE:+pacman}
+  python -m compileall -q -d /usr/share/hoeen-soundboard/hoeensoundboard "$pkgdir/usr/share/hoeen-soundboard/hoeensoundboard"
+}

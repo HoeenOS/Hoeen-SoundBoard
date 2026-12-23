@@ -1,0 +1,11 @@
+# What build.sh needs to make the Arch package, the AppImage and the tar.gz
+FROM docker.io/library/archlinux:latest
+# (the image leaves out translations and licenses: they belong in what is built)
+RUN sed -i '/^NoExtract/d' /etc/pacman.conf \
+    && pacman -Syu --noconfirm --needed base-devel cmake ninja dconf gettext glib2-devel gtk4 libadwaita libpipewire libpulse \
+        pipewire python python-gobject rnnoise squashfs-tools \
+    && pacman -S --noconfirm glib2 xz \
+    && useradd -m builder && rm -rf /var/cache/pacman/pkg/*
+# what an AppImage starts with: it mounts the rest of the file
+ADD --checksum=sha256:2fca8b443c92510f1483a883f60061ad09b46b978b2631c807cd873a47ec260d \
+    https://github.com/AppImage/type2-runtime/releases/download/20251108/runtime-x86_64 /opt/appimage-runtime

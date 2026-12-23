@@ -1,0 +1,15 @@
+#!/usr/bin/python3
+# Hoeen Sound Board, its window: runs from this checkout or from where the package puts it
+# (/usr/share/hoeen-soundboard)
+import os
+import sys
+
+here = os.path.dirname(os.path.realpath(__file__))
+for path in (here, os.path.join(here, '..', 'share', 'hoeen-soundboard'), '/usr/share/hoeen-soundboard'):
+    if os.path.isdir(os.path.join(path, 'hoeensoundboard')):
+        sys.path.insert(0, path)
+        break
+
+from hoeensoundboard import start  # noqa: E402
+
+sys.exit(start.main(sys.argv))

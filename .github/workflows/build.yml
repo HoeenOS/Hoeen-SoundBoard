@@ -6,6 +6,7 @@ on:
 permissions: {contents: read}
 jobs:
   windows:
+    if: inputs.only == 'windows'
     runs-on: windows-latest
     timeout-minutes: 8
     env: {GH_TOKEN: "${{ github.token }}"}
@@ -18,16 +19,19 @@ jobs:
           (Start-Process $setup '/S' -PassThru).WaitForExit()
           Copy-Item update-test.py "$app\share\hoeen-soundboard\start.py"
           Start-Process "$app\Sound Board.exe"
-          foreach ($i in 1..90) { Start-Sleep 1; if (-not (Select-String -Quiet 'driver' "$app\share\hoeen-soundboard\start.py" -ErrorAction SilentlyContinue) -and (Get-Process 'Sound Board' -ErrorAction SilentlyContinue | Where-Object MainWindowHandle -ne 0)) { "back after $i s"; break } }
+          $f = "$app\share\hoeen-soundboard\start.py"
+          function Old { try { [IO.File]::ReadAllText($f).Contains('driver') } catch { $true } }
+          foreach ($i in 1..90) { Start-Sleep 1; if (-not (Old) -and (Get-Process 'Sound Board' -ErrorAction SilentlyContinue | Where-Object MainWindowHandle -ne 0)) { "back after $i s"; break } }
           Start-Sleep 4
           Get-Content "$env:TEMP\update-test.txt"
           Get-Process 'Sound Board', 'hoeen-soundboard-service' | Format-Table Name, StartTime | Out-String
-          if (Select-String -Quiet 'driver' "$app\share\hoeen-soundboard\start.py") { 'FAIL not replaced' } else { 'PASS replaced' }
+          if (Old) { 'FAIL not replaced' } else { 'PASS replaced' }
           Get-ChildItem $env:TEMP -Filter 'hoeen-soundboard-*' | Select-Object Name
           Add-Type -AssemblyName System.Windows.Forms, System.Drawing; $p = New-Object System.Drawing.Bitmap 1024, 768; [System.Drawing.Graphics]::FromImage($p).CopyFromScreen(0, 0, 0, 0, $p.Size); $p.Save("$pwd\pictures\update-windows.png")
       - uses: actions/upload-artifact@v7
         with: {name: up-windows, path: pictures/*}
   macos:
+    if: inputs.only == 'macos'
     runs-on: macos-15
     timeout-minutes: 8
     env: {GH_TOKEN: "${{ github.token }}"}

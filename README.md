@@ -14,10 +14,10 @@ From the [newest release](https://github.com/HoeenOS/Hoeen-SoundBoard/releases/l
 | System | File | Install |
 |---|---|---|
 | Windows 10 and 11 | `…-windows-setup.exe` | open it; no administrator needed |
-| macOS 15 and newer, Apple chips | `…-arm64.dmg` | open it, pull Sound Board onto Applications |
-| Arch and its relatives | `….pkg.tar.zst` | `sudo pacman -U FILE` |
-| Fedora, openSUSE Tumbleweed | `….rpm` | `sudo dnf install FILE` or `sudo zypper install FILE` |
-| any other Linux | `….AppImage` | make it executable, open it |
+| macOS 15 and newer, Apple chips | `…-macos-arm64.dmg` | open it, pull Sound Board onto Applications |
+| Arch and its relatives | `…-arch-x86_64.pkg.tar.zst` | `sudo pacman -U FILE` |
+| Fedora, openSUSE Tumbleweed | `…-fedora-x86_64.rpm` | `sudo dnf install FILE` or `sudo zypper install FILE` |
+| any other Linux | `…-linux-x86_64.AppImage` | make it executable, open it |
 | any other Linux, installed | `…-linux-x86_64.tar.gz` | unpack it, run `./install.sh` in it (`./install.sh --remove` takes it away) |
 
 - **Windows** warns of an unknown publisher (the installer has no paid signature): *More info*, *Run anyway*.

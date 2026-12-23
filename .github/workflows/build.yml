@@ -118,10 +118,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          version=$(cat VERSION)
-          awk -v v="## $version" '$0 == v {on=1; next} /^## / {on=0} on' CHANGELOG.md > notes.md
-          test -s notes.md
-          (cd dist && sha256sum * > SHA256SUMS && cat SHA256SUMS)
+          build-aux/release.sh dist notes.md
+          cat dist/SHA256SUMS
           # seen only when every file is there: the apps look for the newest release
-          gh release create "$GITHUB_REF_NAME" --draft --title "Hoeen Sound Board $version" --notes-file notes.md dist/*
+          gh release create "$GITHUB_REF_NAME" --draft --title "Hoeen Sound Board ${GITHUB_REF_NAME#v}" --notes-file notes.md dist/*
           gh release edit "$GITHUB_REF_NAME" --draft=false --latest

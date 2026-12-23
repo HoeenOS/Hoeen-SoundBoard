@@ -2,56 +2,17 @@ name: Packages
 on:
   workflow_dispatch:
     inputs:
-      only: {description: x, default: macos}
+      only: {description: x, default: cable}
 permissions: {contents: read}
 jobs:
-  windows:
-    if: inputs.only == 'windows'
+  cable:
+    if: inputs.only == 'cable'
     runs-on: windows-latest
-    timeout-minutes: 8
-    env: {GH_TOKEN: "${{ github.token }}"}
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7
       - shell: pwsh
-        run: |
-          gh release download v1.1.0 -p '*-setup.exe' -D dist; mkdir pictures
-          $setup = (Get-Item dist/*.exe).FullName; $app = "$env:LOCALAPPDATA\Programs\Hoeen Sound Board"
-          (Start-Process $setup '/S' -PassThru).WaitForExit()
-          Copy-Item update-test.py "$app\share\hoeen-soundboard\start.py"
-          Start-Process "$app\Sound Board.exe"
-          $f = "$app\share\hoeen-soundboard\start.py"
-          function Old { try { [IO.File]::ReadAllText($f).Contains('driver') } catch { $true } }
-          foreach ($i in 1..90) { Start-Sleep 1; if (-not (Old) -and (Get-Process 'Sound Board' -ErrorAction SilentlyContinue | Where-Object MainWindowHandle -ne 0)) { "back after $i s"; break } }
-          Start-Sleep 4
-          Get-Content "$env:TEMP\update-test.txt"
-          Get-Process 'Sound Board', 'hoeen-soundboard-service' | Format-Table Name, StartTime | Out-String
-          if (Old) { 'FAIL not replaced' } else { 'PASS replaced' }
-          Get-ChildItem $env:TEMP -Filter 'hoeen-soundboard-*' | Select-Object Name
-          Add-Type -AssemblyName System.Windows.Forms, System.Drawing; $p = New-Object System.Drawing.Bitmap 1024, 768; [System.Drawing.Graphics]::FromImage($p).CopyFromScreen(0, 0, 0, 0, $p.Size); $p.Save("$pwd\pictures\update-windows.png")
+        run: ./cable-test.ps1
       - uses: actions/upload-artifact@v7
-        with: {name: up-windows, path: pictures/*}
-  macos:
-    if: inputs.only == 'macos'
-    strategy: {fail-fast: false, matrix: {os: [macos-15, macos-26]}}
-    runs-on: ${{ matrix.os }}
-    timeout-minutes: 8
-    env: {GH_TOKEN: "${{ github.token }}"}
-    steps:
-      - uses: actions/checkout@v7
-      - run: |
-          gh release download v1.1.0 -p '*.dmg' -D dist; mkdir pictures at
-          hdiutil attach -quiet -nobrowse -readonly -mountpoint "$PWD/at" dist/*.dmg; mkdir -p ~/Applications; ditto "at/Sound Board.app" ~/Applications/"Sound Board.app"; hdiutil detach -quiet "$PWD/at"
-          f=$(find ~/Applications -path '*Resources*hoeensoundboard/start.py' | head -1); echo "$f"
-          python3 - "$f" << 'P'
-          import sys; p = sys.argv[1]; s = open(p).read(); t = open('update-test.py').read()
-          open(p, 'w').write(s.replace("    from .main import main as window\n", "    exec(open(__file__.replace('start.py', 'driver.txt')).read(), {'__name__': 'driver'})\n    from .main import main as window\n")); open(p.replace('start.py', 'driver.txt'), 'w').write(t)
-          P
-          grep -c driver "$f"
-          ~/Applications/"Sound Board.app/Contents/MacOS/Sound Board" > out.txt 2>&1 &
-          for i in $(seq 80); do sleep 1; [ ! -e "${f%start.py}driver.txt" ] && [ -e "$f" ] && pgrep -f "MacOS/Sound Board" > /dev/null && { echo "back after $i s"; break; }; done; sleep 12
-          cat "$TMPDIR/update-test.txt" out.txt; [ -e "${f%start.py}driver.txt" ] && echo "FAIL not replaced" || echo "PASS replaced"
-          ps -eo lstart,args | grep "Sound Boar[d]"; ls ~/Applications; codesign --verify --deep --strict ~/Applications/"Sound Board.app" && echo "PASS whole"
-          pgrep -f hoeen-soundboard-service > /dev/null && echo 'PASS service runs' || echo 'FAIL no service'
-          sw_vers -productVersion; screencapture -x pictures/update-macos.png
-      - uses: actions/upload-artifact@v7
-        with: {name: 'up-${{ matrix.os }}', path: pictures/*}
+        if: always()
+        with: {name: cable, path: pictures/*}

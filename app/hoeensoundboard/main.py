@@ -662,6 +662,9 @@ class SoundBoardApp(Adw.Application):
             self.board.connect('present', lambda *_a: self.activate())
             self.board.connect('gone', lambda *_a: self.quit())
         self.speak()
+        if system.MACOS:
+            # else cairo cuts off the top row of small letters there
+            Gtk.Settings.get_default().set_properties(gtk_font_rendering=Gtk.FontRendering.MANUAL, gtk_hint_font_metrics=True)
         css = Gtk.CssProvider()
         css.load_from_path(os.path.join(HERE, 'style.css'))
         # above the MacTahoe theme, which comes as the user's own gtk.css (that has the priority USER)

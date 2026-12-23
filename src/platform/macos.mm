@@ -245,8 +245,9 @@ namespace Soundux::Platform
 
     void setShortcuts(const std::set<std::string> &shortcuts)
     {
+        auto copy = shortcuts; //* (a block keeps a reference as one)
         dispatch_async(dispatch_get_main_queue(), ^{
-          wanted = shortcuts;
+          wanted = copy;
           if (running)
           {
               takeKeys();

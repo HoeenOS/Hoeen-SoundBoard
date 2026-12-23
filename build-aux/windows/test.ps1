@@ -20,31 +20,36 @@ function Picture($name) {
 }
 function Window { Get-Process 'Sound Board' -ErrorAction SilentlyContinue | Where-Object MainWindowHandle -ne 0 }
 function Service { Get-Process 'hoeen-soundboard-service' -ErrorAction SilentlyContinue }
+# (Start-Process -Wait also waits for what the program starts: for the window that the update opens again)
+function Run($file, $arguments) {
+    $process = Start-Process $file $arguments -PassThru
+    if (-not $process.WaitForExit(60000)) { Write-Host "FAIL $file $arguments does not end"; $script:failed++ }
+    return $process.ExitCode
+}
 function Until($what) { foreach ($i in 1..80) { if (& $what) { return $true }; Start-Sleep -Milliseconds 250 }; return $false }
 
 $music = "$([Environment]::GetFolderPath('MyMusic'))\Soundboard"
 New-Item -ItemType Directory -Force $music | Out-Null
 Copy-Item "$env:WINDIR\Media\Alarm01.wav" "$music\Alarm.wav"
 
-Start-Process $setup '/S' -Wait
+Run $setup '/S' | Out-Null
 Check (Test-Path "$app\Sound Board.exe") 'installed'
 Start-Process "$app\Sound Board.exe" -RedirectStandardError "$Pictures\window.txt"
 Check (Until { Window }) 'the window opens'
 Start-Sleep 4
 Picture '1-window'
 Check ([bool](Service)) 'the service runs'
-$version = Start-Process "$app\Sound Board.exe" '--play Alarm' -Wait -PassThru
-Write-Host "--play: $($version.ExitCode) (1 without speakers, as GitHub's computers are)"
+Write-Host "--play: $(Run "$app\Sound Board.exe" '--play Alarm') (1 without speakers, as GitHub's computers are)"
 Start-Sleep 1
 Picture '2-play'
 $old = (Service).Id
-Start-Process $setup '/S', '/UPDATE' -Wait
+Run $setup '/S /UPDATE' | Out-Null
 Check (Until { (Service) -and (Service).Id -ne $old }) 'the update starts another service'
 Check (Until { Window }) 'and the window again'
 Start-Sleep 3
 Picture '3-updated'
 Get-Content "$env:LOCALAPPDATA\hoeen-soundboard\service.log" | Write-Host
-Start-Process "$app\Uninstall.exe" '/S' -Wait
+Run "$app\Uninstall.exe" '/S' | Out-Null
 Check (Until { -not (Test-Path "$app\bin") -and -not (Service) }) 'uninstalled'
 Check (Test-Path "$music\Alarm.wav") 'the sounds stay'
 Get-Content "$Pictures\window.txt" | Write-Host

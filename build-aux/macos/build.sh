@@ -17,8 +17,10 @@ if [ ! -e "$WORK/rnnoise/lib/librnnoise.a" ]; then
     curl -fsSL -o "$WORK/rnnoise.tar.gz" https://github.com/xiph/rnnoise/releases/download/v0.2/rnnoise-0.2.tar.gz
     echo "90fce4b00b9ff24c08dbfe31b82ffd43bae383d85c5535676d28b0a2b11c0d37  $WORK/rnnoise.tar.gz" | shasum -a 256 -c
     tar -xzf "$WORK/rnnoise.tar.gz" -C "$WORK"
+    # (its archive lacks this file, which only ARM's part asks for)
+    printf '#include "common.h"\n#define OPUS_CLEAR(to, n) RNN_CLEAR(to, n)\n' > "$WORK/rnnoise-0.2/src/os_support.h"
     (cd "$WORK/rnnoise-0.2" && ./configure --quiet --prefix="$WORK/rnnoise" --disable-shared --enable-static \
-        --disable-examples --disable-doc && make -s -j4 install)
+        --disable-examples --disable-doc && make -s -j4 install CFLAGS='-O2 -w')
 fi
 export PKG_CONFIG_PATH=$WORK/rnnoise/lib/pkgconfig
 cmake -S "$SOURCE" -B "$WORK/service" -G Ninja -DCMAKE_BUILD_TYPE=Release -Wno-dev

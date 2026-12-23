@@ -4,7 +4,7 @@
 #   po/build.sh --update  reads the texts out of the window's code again and marks what is new in every language
 set -euo pipefail
 to=${1:?a folder, or --update}
-[ "$to" = --update ] || to=$(realpath -m "$to")
+[ "$to" = --update ] || { mkdir -p "$to"; to=$(cd "$to" && pwd); }
 cd "$(dirname "$0")"
 if [ "$to" = --update ]; then
     (cd ../app && xgettext --language=Python --from-code=UTF-8 --keyword=_ --keyword=N_ --no-wrap --sort-by-file \

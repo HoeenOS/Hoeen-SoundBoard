@@ -7,5 +7,6 @@ RUN sed -i '/^NoExtract/d' /etc/pacman.conf \
     && pacman -S --noconfirm glib2 xz \
     && useradd -m builder && rm -rf /var/cache/pacman/pkg/*
 # what an AppImage starts with: it mounts the rest of the file
-ADD --checksum=sha256:2fca8b443c92510f1483a883f60061ad09b46b978b2631c807cd873a47ec260d \
-    https://github.com/AppImage/type2-runtime/releases/download/20251108/runtime-x86_64 /opt/appimage-runtime
+RUN curl -fsSL -o /opt/appimage-runtime \
+        https://github.com/AppImage/type2-runtime/releases/download/20251108/runtime-x86_64 \
+    && echo "2fca8b443c92510f1483a883f60061ad09b46b978b2631c807cd873a47ec260d  /opt/appimage-runtime" | sha256sum -c

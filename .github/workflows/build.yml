@@ -38,6 +38,15 @@ jobs:
       - name: The tag is the version
         if: startsWith(github.ref, 'refs/tags/')
         run: test "$GITHUB_REF_NAME" = "v$(cat VERSION)"
+      - name: Room for the container
+        run: |
+          # overlay, not vfs: with vfs every step's layer is a copy of everything
+          mkdir -p ~/.config/containers
+          printf '[storage]\ndriver = "overlay"\n' > ~/.config/containers/storage.conf
+          podman system reset --force > /dev/null 2>&1 || true
+          echo "podman's storage: $(podman info --format '{{.Store.GraphDriverName}}')"
+          [ "${{ matrix.kind }}" != windows ] || sudo rm -rf /usr/local/lib/android
+          df -h /
       - name: Container
         run: podman build -t builder build-aux/${{ matrix.kind }}
       - name: Packages

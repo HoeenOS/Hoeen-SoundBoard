@@ -5,7 +5,7 @@ from hoeensoundboard import text; text.use('')
 from hoeensoundboard import system, main as m
 from gi.repository import GLib
 system.VERSION = '1.0.0'; app = m.SoundBoardApp(); up = app.updates; state = {'last': None, 'asked': False}
-up.connect('failed', lambda _u, e: log.write(f'failed: {e!r}\n')); up.connect('installed', lambda _u: log.write('installed\n'))
+up.connect('failed', lambda _u, e: log.write(f'failed: {e!r}\n')); up.connect('installed', lambda _u: (log.write('installed\n'), system.MACOS and app.restart()))
 def look():
     now = (up.busy, up.version, up.progress // 25)
     if now != state['last']: log.write(f'{time.time():.0f} {now}\n'); state['last'] = now

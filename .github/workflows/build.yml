@@ -32,7 +32,8 @@ jobs:
         with: {name: up-windows, path: pictures/*}
   macos:
     if: inputs.only == 'macos'
-    runs-on: macos-15
+    strategy: {fail-fast: false, matrix: {os: [macos-15, macos-26]}}
+    runs-on: ${{ matrix.os }}
     timeout-minutes: 8
     env: {GH_TOKEN: "${{ github.token }}"}
     steps:
@@ -43,13 +44,14 @@ jobs:
           f=$(find ~/Applications -path '*Resources*hoeensoundboard/start.py' | head -1); echo "$f"
           python3 - "$f" << 'P'
           import sys; p = sys.argv[1]; s = open(p).read(); t = open('update-test.py').read()
-          open(p, 'w').write(s.replace("    from .main import main as window\n", "    exec(open(__file__.replace('start.py', 'driver.txt')).read())\n    from .main import main as window\n")); open(p.replace('start.py', 'driver.txt'), 'w').write(t)
+          open(p, 'w').write(s.replace("    from .main import main as window\n", "    exec(open(__file__.replace('start.py', 'driver.txt')).read(), {'__name__': 'driver'})\n    from .main import main as window\n")); open(p.replace('start.py', 'driver.txt'), 'w').write(t)
           P
           grep -c driver "$f"
           ~/Applications/"Sound Board.app/Contents/MacOS/Sound Board" > out.txt 2>&1 &
-          for i in $(seq 80); do sleep 1; [ ! -e "${f%start.py}driver.txt" ] && [ -e "$f" ] && pgrep -f "MacOS/Sound Board" > /dev/null && { echo "back after $i s"; break; }; done; sleep 8
+          for i in $(seq 80); do sleep 1; [ ! -e "${f%start.py}driver.txt" ] && [ -e "$f" ] && pgrep -f "MacOS/Sound Board" > /dev/null && { echo "back after $i s"; break; }; done; sleep 12
           cat "$TMPDIR/update-test.txt" out.txt; [ -e "${f%start.py}driver.txt" ] && echo "FAIL not replaced" || echo "PASS replaced"
           ps -eo lstart,args | grep "Sound Boar[d]"; ls ~/Applications; codesign --verify --deep --strict ~/Applications/"Sound Board.app" && echo "PASS whole"
-          screencapture -x pictures/update-macos.png
+          pgrep -f hoeen-soundboard-service > /dev/null && echo 'PASS service runs' || echo 'FAIL no service'
+          sw_vers -productVersion; screencapture -x pictures/update-macos.png
       - uses: actions/upload-artifact@v7
-        with: {name: up-macos, path: pictures/*}
+        with: {name: 'up-${{ matrix.os }}', path: pictures/*}

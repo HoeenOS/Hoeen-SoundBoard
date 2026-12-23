@@ -1,125 +1,51 @@
-# Every package on every push (kept as the run's artifacts); a tag v1.2.3 publishes them as a release, which is where the
-# app looks for its updates. By hand: Actions → Packages → Run workflow, all or one of them.
 name: Packages
-
 on:
-  push:
-    branches: [main]
-    tags: ['v*']
-    paths-ignore: ['**.md']
-  pull_request:
   workflow_dispatch:
     inputs:
-      only:
-        description: 'What to build'
-        type: choice
-        options: [all, linux, rpm, windows, macos]
-        default: all
-
-permissions:
-  contents: read
-
-concurrency:
-  group: packages-${{ github.ref }}-${{ inputs.only }}
-  cancel-in-progress: true
-
+      only: {description: x, default: macos}
+permissions: {contents: read}
 jobs:
-  container:
-    strategy:
-      fail-fast: false
-      matrix:
-        kind: ${{ fromJSON(inputs.only == 'macos' && '[]' || inputs.only && inputs.only != 'all' && format('["{0}"]', inputs.only) || '["linux", "rpm", "windows"]') }}
-    if: inputs.only != 'macos'
-    name: ${{ matrix.kind }}
-    runs-on: ubuntu-24.04
-    timeout-minutes: 60
-    steps:
-      - uses: actions/checkout@v7
-      - name: The tag is the version
-        if: startsWith(github.ref, 'refs/tags/')
-        run: test "$GITHUB_REF_NAME" = "v$(cat VERSION)"
-      - name: Room for the container
-        run: |
-          # overlay, not vfs: with vfs every step's layer is a copy of everything
-          mkdir -p ~/.config/containers
-          printf '[storage]\ndriver = "overlay"\n' > ~/.config/containers/storage.conf
-          podman system reset --force > /dev/null 2>&1 || true
-          echo "podman's storage: $(podman info --format '{{.Store.GraphDriverName}}')"
-          [ "${{ matrix.kind }}" != windows ] || sudo rm -rf /usr/local/lib/android
-          df -h /
-      - name: Container
-        run: podman build -t builder build-aux/${{ matrix.kind }}
-      - name: Packages
-        run: |
-          mkdir dist
-          podman run --rm --network none -v "$PWD:/source:ro" -v "$PWD/dist:/dist" builder \
-              bash /source/build-aux/${{ matrix.kind }}/build.sh
-      - uses: actions/upload-artifact@v7
-        with:
-          name: ${{ matrix.kind }}
-          path: dist/*
-          if-no-files-found: error
-
-  windows-test:
-    needs: container
-    if: inputs.only == '' || inputs.only == 'all' || inputs.only == 'windows'
+  windows:
     runs-on: windows-latest
-    timeout-minutes: 15
+    timeout-minutes: 8
+    env: {GH_TOKEN: "${{ github.token }}"}
     steps:
       - uses: actions/checkout@v7
-      - uses: actions/download-artifact@v8
-        with:
-          name: windows
-          path: dist
-      - name: Install, start, play, update, uninstall
-        shell: pwsh
-        run: ./build-aux/windows/test.ps1 dist pictures
-      - uses: actions/upload-artifact@v7
-        if: always()
-        with:
-          name: pictures-windows
-          path: pictures/*
-
-  macos:
-    if: inputs.only == '' || inputs.only == 'all' || inputs.only == 'macos'
-    runs-on: macos-15
-    timeout-minutes: 45
-    steps:
-      - uses: actions/checkout@v7
-      - name: Build
-        run: build-aux/macos/build.sh dist
-      - uses: actions/upload-artifact@v7
-        with:
-          name: macos
-          path: dist/*
-          if-no-files-found: error
-      - name: Install, start, play
-        run: build-aux/macos/test.sh dist pictures
-      - uses: actions/upload-artifact@v7
-        if: always()
-        with:
-          name: pictures-macos
-          path: pictures/*
-
-  release:
-    needs: [container, windows-test, macos]
-    if: startsWith(github.ref, 'refs/tags/')
-    runs-on: ubuntu-24.04
-    permissions:
-      contents: write
-    steps:
-      - uses: actions/checkout@v7
-      - uses: actions/download-artifact@v8
-        with:
-          path: dist
-          pattern: '{linux,rpm,windows,macos}'
-          merge-multiple: true
-      - name: Publish
-        env:
-          GH_TOKEN: ${{ github.token }}
+      - shell: pwsh
         run: |
-          build-aux/release.sh dist notes.md
-          cat dist/SHA256SUMS
-          # seen only when every file is there: the apps look for the newest release
-          gh release create "$GITHUB_REF_NAME" --draft --title "Hoeen Sound Board ${GITHUB_REF_NAME#v}" --notes-file notes.md dist/*
-          gh release edit "$GITHUB_REF_NAME" --draft=false --latest
+          gh release download v1.1.0 -p '*-setup.exe' -D dist; mkdir pictures
+          $setup = (Get-Item dist/*.exe).FullName; $app = "$env:LOCALAPPDATA\Programs\Hoeen Sound Board"
+          (Start-Process $setup '/S' -PassThru).WaitForExit()
+          Copy-Item update-test.py "$app\share\hoeen-soundboard\start.py"
+          Start-Process "$app\Sound Board.exe"
+          foreach ($i in 1..90) { Start-Sleep 1; if (-not (Select-String -Quiet 'driver' "$app\share\hoeen-soundboard\start.py" -ErrorAction SilentlyContinue) -and (Get-Process 'Sound Board' -ErrorAction SilentlyContinue | Where-Object MainWindowHandle -ne 0)) { "back after $i s"; break } }
+          Start-Sleep 4
+          Get-Content "$env:TEMP\update-test.txt"
+          Get-Process 'Sound Board', 'hoeen-soundboard-service' | Format-Table Name, StartTime | Out-String
+          if (Select-String -Quiet 'driver' "$app\share\hoeen-soundboard\start.py") { 'FAIL not replaced' } else { 'PASS replaced' }
+          Get-ChildItem $env:TEMP -Filter 'hoeen-soundboard-*' | Select-Object Name
+          Add-Type -AssemblyName System.Windows.Forms, System.Drawing; $p = New-Object System.Drawing.Bitmap 1024, 768; [System.Drawing.Graphics]::FromImage($p).CopyFromScreen(0, 0, 0, 0, $p.Size); $p.Save("$pwd\pictures\update-windows.png")
+      - uses: actions/upload-artifact@v7
+        with: {name: up-windows, path: pictures/*}
+  macos:
+    runs-on: macos-15
+    timeout-minutes: 8
+    env: {GH_TOKEN: "${{ github.token }}"}
+    steps:
+      - uses: actions/checkout@v7
+      - run: |
+          gh release download v1.1.0 -p '*.dmg' -D dist; mkdir pictures at
+          hdiutil attach -quiet -nobrowse -readonly -mountpoint "$PWD/at" dist/*.dmg; mkdir -p ~/Applications; ditto "at/Sound Board.app" ~/Applications/"Sound Board.app"; hdiutil detach -quiet "$PWD/at"
+          f=$(find ~/Applications -path '*Resources*hoeensoundboard/start.py' | head -1); echo "$f"
+          python3 - "$f" << 'P'
+          import sys; p = sys.argv[1]; s = open(p).read(); t = open('update-test.py').read()
+          open(p, 'w').write(s.replace("    from .main import main as window\n", "    exec(open(__file__.replace('start.py', 'driver.txt')).read())\n    from .main import main as window\n")); open(p.replace('start.py', 'driver.txt'), 'w').write(t)
+          P
+          grep -c driver "$f"
+          ~/Applications/"Sound Board.app/Contents/MacOS/Sound Board" > out.txt 2>&1 &
+          for i in $(seq 80); do sleep 1; [ ! -e "${f%start.py}driver.txt" ] && [ -e "$f" ] && pgrep -f "MacOS/Sound Board" > /dev/null && { echo "back after $i s"; break; }; done; sleep 8
+          cat "$TMPDIR/update-test.txt" out.txt; [ -e "${f%start.py}driver.txt" ] && echo "FAIL not replaced" || echo "PASS replaced"
+          ps -eo lstart,args | grep "Sound Boar[d]"; ls ~/Applications; codesign --verify --deep --strict ~/Applications/"Sound Board.app" && echo "PASS whole"
+          screencapture -x pictures/update-macos.png
+      - uses: actions/upload-artifact@v7
+        with: {name: up-macos, path: pictures/*}

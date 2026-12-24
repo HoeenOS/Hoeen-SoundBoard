@@ -29,7 +29,7 @@ def steps():
     while not d.get_can_close() and time.time() - t < 60: yield 300; (time.time() - t > 25 and not os.path.exists(R + "\\pictures\\2b-waits.png")) and shot("2b-waits")
     yield 1500; print(f'installed after {time.time() - t:.0f} s'); check('Hoeen Virtual Mic (VB-Audio Virtual Cable)' in words(), f'which one to choose: {words()[1:4]}'); shot('3-choose')
     b.reload(); yield 700; check('CABLE Input' in str(b.settings['outputs']), f'the sounds go into it: {b.settings["outputs"]}'); d.close(); yield 500; check(w.player.output.name.get_label() == 'Hoeen Virtual Mic', 'its button')
-    subprocess.Popen(['python', R + '\\rec.py', 'Hoeen Virtual Mic'], cwd=R, creationflags=0x08000000, stderr=open(R + '\\rec.txt', 'w')); yield 4000; quiet = level(); s = {x['name']: x for x in b.sounds()}
+    subprocess.Popen(['python', R + '\\rec.py', 'Hoeen Virtual Mic'], cwd=R, env={k: v for k, v in os.environ.items() if not k.startswith('PYTHON')}, creationflags=0x08000000, stderr=open(R + '\\rec.txt', 'w')); yield 4000; quiet = level(); s = {x['name']: x for x in b.sounds()}
     b.set(localVolume=100, remoteVolume=100, sendMicrophone=False); b.call('playSound', s['Airhorn']['id']); yield 1500; check(quiet in (0, 1) and 90 <= level() <= 110, f'the call hears the sound: {quiet} → {level()}'); shot('4-plays'); yield 100
     b.set(remoteVolume=50); yield 900; check(40 <= level() <= 60, f'at 50 %: {level()}'); b.set(remoteVolume=100); b.call('stopSounds'); yield 900; check(level() in (0, 1), f'stopped: {level()}')
     b.change('setShortcut', s['Bruh']['id'], 'KP_End'); b.change('setShortcut', s['Vine Boom']['id'], 'F9'); yield 900

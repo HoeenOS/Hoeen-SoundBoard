@@ -435,6 +435,17 @@ namespace Soundux::Objects
         {
             return getOutputs();
         }
+        if (method == "getCallMicrophone")
+        {
+            Helpers::connectAudio();
+            auto before = Globals::gSettings.outputs;
+            auto name = Globals::gAudioBackend ? Globals::gAudioBackend->callMicrophone() : "";
+            if (Globals::gSettings.outputs != before)
+            {
+                changed();
+            }
+            return name;
+        }
         if (method == "getPlayback")
         {
             return getPlayback();

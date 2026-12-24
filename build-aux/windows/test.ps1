@@ -1,5 +1,5 @@
-# On a real Windows (GitHub's): installs the setup found in the first folder, starts the window, plays, updates,
-# uninstalls. Pictures of the screen go to the second folder.
+# On a real Windows (GitHub's): installs the setup found in the first folder with the virtual microphone, starts the
+# window, plays, updates, uninstalls. Pictures of the screen go to the second folder.
 param([string]$Folder, [string]$Pictures)
 $ErrorActionPreference = 'Stop'
 New-Item -ItemType Directory -Force $Pictures | Out-Null
@@ -32,14 +32,21 @@ $music = "$([Environment]::GetFolderPath('MyMusic'))\Soundboard"
 New-Item -ItemType Directory -Force $music | Out-Null
 Copy-Item "$env:WINDIR\Media\Alarm01.wav" "$music\Alarm.wav"
 
-Run $setup '/S' | Out-Null
+Start-Service audiosrv
+Run $setup '/S /CABLE' | Out-Null
 Check (Test-Path "$app\Sound Board.exe") 'installed'
+$ends = Get-ChildItem 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\MMDevices\Audio\Capture' -ErrorAction SilentlyContinue | ForEach-Object {
+    $of = Get-ItemProperty "$($_.PSPath)\Properties"
+    "$($of.'{a45c254e-df1c-4efd-8020-67d146a850e0},2') ($($of.'{b3f8fa53-0004-438e-9003-51a46e139bfc},6'))" }
+Check ($ends -contains 'Hoeen Virtual Mic (VB-Audio Virtual Cable)') "the virtual microphone: $ends"
+Get-Content "$env:LOCALAPPDATA\hoeen-soundboard\virtual-microphone.log" | Write-Host
 Start-Process "$app\Sound Board.exe" -RedirectStandardError "$Pictures\window.txt"
 Check (Until { Window }) 'the window opens'
 Start-Sleep 4
 Picture '1-window'
 Check ([bool](Service)) 'the service runs'
-Write-Host "--play: $(Run "$app\Sound Board.exe" '--play Alarm') (1 without speakers, as GitHub's computers are)"
+$played = Run "$app\Sound Board.exe" '--play Alarm'
+Check ($played -eq 0) "--play: $played"
 Start-Sleep 1
 Picture '2-play'
 $old = (Service).Id

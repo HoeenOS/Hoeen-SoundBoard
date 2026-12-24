@@ -23,9 +23,9 @@ ADDRESS = os.path.join(GLib.get_user_state_dir(), 'hoeen-soundboard', 'bus')
 
 # Windows and macOS: no program can play into another one's microphone, a virtual cable does it
 CABLE = ALONE and not LINUX
-CABLE_NAME, CABLE_PAGE, CABLE_MICROPHONE = (
-    ('BlackHole', 'https://existential.audio/blackhole/', 'BlackHole 2ch') if MACOS else
-    ('VB-CABLE', 'https://vb-audio.com/Cable/', 'CABLE Output'))
+CABLE_NAME, CABLE_MAKER, CABLE_PAGE = (
+    ('BlackHole', 'Existential Audio', 'https://existential.audio/blackhole/') if MACOS else
+    ('VB-CABLE', 'VB-Audio', 'https://www.vb-cable.com/'))
 
 
 def _read(path):
@@ -118,6 +118,48 @@ def run_program():
     if starter := os.environ.get('HOEEN_SOUNDBOARD_START'):
         return [starter]
     return [sys.executable, *sys.argv[:1]]
+
+
+# ---------- the virtual microphone (Windows: VB-CABLE comes with the program) ----------
+
+CABLE_SETUP = os.path.realpath(os.path.join(SHARE, '..', '..', 'bin', 'virtual-microphone.exe'))
+
+
+def brings_cable():
+    return WINDOWS and os.path.exists(CABLE_SETUP)
+
+
+def waits_for_restart():
+    """VB-CABLE is set up, but Windows only starts it with the computer"""
+    if not WINDOWS:
+        return False
+    import winreg
+    try:
+        winreg.CloseKey(winreg.OpenKey(winreg.HKEY_LOCAL_MACHINE, r'SYSTEM\CurrentControlSet\Services\VBAudioVACMME'))
+        return True
+    except OSError:
+        return False
+
+
+def install_cable():
+    """Windows asks for an administrator's permission. Takes its time: returns whether it was allowed"""
+    import ctypes
+    from ctypes import wintypes
+
+    class Execute(ctypes.Structure):
+        _fields_ = [('size', wintypes.DWORD), ('mask', wintypes.ULONG), ('window', wintypes.HWND), ('verb', wintypes.LPCWSTR),
+                    ('file', wintypes.LPCWSTR), ('parameters', wintypes.LPCWSTR), ('folder', wintypes.LPCWSTR),
+                    ('show', ctypes.c_int), ('instance', wintypes.HINSTANCE), ('list', ctypes.c_void_p),
+                    ('kind', wintypes.LPCWSTR), ('key', wintypes.HKEY), ('hotkey', wintypes.DWORD), ('icon', wintypes.HANDLE),
+                    ('process', wintypes.HANDLE)]
+    execute = Execute(mask=0x40, file=CABLE_SETUP, folder=os.path.dirname(CABLE_SETUP), show=1)    # SEE_MASK_NOCLOSEPROCESS
+    execute.size = ctypes.sizeof(execute)
+    if not ctypes.windll.shell32.ShellExecuteExW(ctypes.byref(execute)) or not execute.process:
+        return False
+    process = wintypes.HANDLE(execute.process)
+    ctypes.windll.kernel32.WaitForSingleObject(process, 0xFFFFFFFF)
+    ctypes.windll.kernel32.CloseHandle(process)
+    return True
 
 
 # ---------- the shortcuts ----------

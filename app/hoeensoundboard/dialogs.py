@@ -1,6 +1,7 @@
 """The dialogs: a shortcut, a sound's own volumes, a sound from a link, the settings."""
 
 import os
+import threading
 
 from gi.repository import Adw, Gdk, Gio, GLib, Gtk, Pango
 
@@ -218,6 +219,117 @@ class LinkDialog(Adw.AlertDialog):
                 lines = [line for line in (errors or '').splitlines() if line.startswith('ERROR')]
                 self.window.toast(lines[-1].removeprefix('ERROR: ')[:120] if lines else _('The download failed'))
         process.communicate_utf8_async(None, None, done)
+
+
+class MicrophoneHelp(Adw.Dialog):
+    """Windows and macOS: which microphone a call has to choose to hear the sounds, and how to get it"""
+
+    def __init__(self, window):
+        super().__init__(title=_('Microphone for Calls'), follows_content_size=True)
+        self.window = window
+        self.board = window.board
+        self.microphone = None      # not known yet
+        self.box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12, margin_start=24, margin_end=24, margin_bottom=20,
+                           width_request=390)
+        scrolled = Gtk.ScrolledWindow(child=self.box, hscrollbar_policy=Gtk.PolicyType.NEVER, propagate_natural_height=True)
+        view = Adw.ToolbarView(content=scrolled)
+        view.add_top_bar(Adw.HeaderBar(show_title=False))
+        self.set_child(view)
+        self._look()
+
+        # it may have been installed meanwhile, by hand
+        news = window.connect('notify::is-active', lambda *_a: self.get_can_close() and self._look())
+        self.connect('closed', lambda *_a: window.disconnect(news))
+
+    def _look(self):
+        def got(microphone):
+            if microphone != self.microphone:
+                self.microphone = microphone
+                self._show(microphone)
+                self.window.player.output.look_for_microphone()
+        self.board.call('getCallMicrophone', then=got)
+
+    def _label(self, text, style=None, **properties):
+        label = Gtk.Label(label=text, wrap=True, justify=Gtk.Justification.CENTER, max_width_chars=44, **properties)
+        if style:
+            label.add_css_class(style)
+        self.box.append(label)
+        return label
+
+    def _button(self, text, function):
+        button = Gtk.Button(label=text, halign=Gtk.Align.CENTER, margin_top=6)
+        button.add_css_class('pill')
+        button.add_css_class('suggested-action')
+        button.connect('clicked', lambda *_a: function())
+        self.box.append(button)
+        self.set_focus(button)
+
+    def _show(self, microphone):
+        while child := self.box.get_first_child():
+            self.box.remove(child)
+        symbol = Gtk.Image(icon_name='audio-input-microphone-symbolic', halign=Gtk.Align.CENTER)
+        symbol.add_css_class('help-symbol')
+        self.box.append(symbol)
+        if microphone:
+            self._choose(microphone)
+        else:
+            self._missing()
+
+        credit = Gtk.LinkButton(label=_('{cable} by {maker}, donations welcome').format(
+            cable=system.CABLE_NAME, maker=system.CABLE_MAKER), uri=system.CABLE_PAGE, halign=Gtk.Align.CENTER)
+        credit.add_css_class('help-credit')
+        self.box.append(credit)
+
+    def _choose(self, microphone):
+        self._label(_('Choose This Microphone'), 'title-2')
+        self._label(_('For others to hear your sounds, the app you talk in (Discord, a game…) has to use this microphone:'))
+        name = self._label(microphone, 'help-name', selectable=True)
+        name.set_halign(Gtk.Align.CENTER)
+
+        places = Gtk.ListBox(selection_mode=Gtk.SelectionMode.NONE)
+        places.add_css_class('boxed-list')
+        for title, place in (('Discord', _('Settings → Voice & Video → Input Device')),
+                             (_('Other apps and games'), _('Settings → Audio or Voice → Microphone'))):
+            row = Adw.ActionRow(use_markup=False)
+            row.set_title(title)
+            row.set_subtitle(place)
+            places.append(row)
+        self.box.append(places)
+        self._label(_('Your own voice goes with it. Turn off the noise suppression in that app (Krisp in Discord): it takes '
+                      'the sounds out. The one in the settings here leaves them.'), 'dim-label')
+        self._button(_('Got It'), self.close)
+
+    def _missing(self):
+        if system.waits_for_restart():
+            self._label(_('Restart the Computer'), 'title-2')
+            self._label(_('The virtual microphone is installed. It is there after the next start of the computer.'))
+            self._button(_('Got It'), self.close)
+            return
+        self._label(_('So That Others Hear Your Sounds'), 'title-2')
+        self._label(_('Apps like Discord only listen to a microphone. A virtual one takes your sounds and your voice there. '
+                      'Without it the sounds play on your speakers only.'))
+        if system.brings_cable():
+            self._label(_('Windows asks for permission, because it is a driver.'), 'dim-label')
+            self._button(_('Install Virtual Microphone'), self._install)
+        else:
+            self._button(_('Get {cable}').format(cable=system.CABLE_NAME),
+                         lambda: Gio.AppInfo.launch_default_for_uri(system.CABLE_PAGE, None))
+
+    def _install(self):
+        while child := self.box.get_last_child():
+            if child.has_css_class('help-symbol'):
+                break
+            self.box.remove(child)
+        self._label(_('Installing the Virtual Microphone…'), 'title-2')
+        self.box.append(Adw.Spinner(height_request=32))
+        self.set_can_close(False)
+        self.microphone = None
+
+        def ended():
+            self.set_can_close(True)
+            self._look()
+            return GLib.SOURCE_REMOVE
+        threading.Thread(target=lambda: (system.install_cable(), GLib.idle_add(ended)), daemon=True).start()
 
 
 class Settings(Adw.PreferencesDialog):

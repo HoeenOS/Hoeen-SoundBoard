@@ -30,6 +30,7 @@ cmake --build "$WORK/service"
 cp -r "$SOURCE/app/hoeensoundboard" "$share/"
 rm -rf "$share/hoeensoundboard/__pycache__"
 cp "$SOURCE/VERSION" "$SOURCE/LICENSE" "$share/"
+mkdir "$share/theme"; cp -r "$SOURCE"/data/theme/{*.css,assets,windows-assets} "$share/theme/"
 echo macos > "$share/package"
 "$SOURCE/po/build.sh" "$WORK/share/locale"
 

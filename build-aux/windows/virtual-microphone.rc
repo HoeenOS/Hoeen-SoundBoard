@@ -1,0 +1,24 @@
+#include <windows.h>
+1 ICON "soundboard.ico"
+1 RT_MANIFEST "virtual-microphone.manifest"
+1 VERSIONINFO
+FILEVERSION VERSION_NUMBERS,0
+PRODUCTVERSION VERSION_NUMBERS,0
+FILEOS VOS_NT_WINDOWS32
+FILETYPE VFT_APP
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040904B0"
+        BEGIN
+            VALUE "CompanyName", "Hoeen"
+            VALUE "FileDescription", "Virtual microphone for Hoeen Sound Board"
+            VALUE "ProductName", "Hoeen Sound Board"
+            VALUE "LegalCopyright", "GPL-3.0"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x409, 1200
+    END
+END

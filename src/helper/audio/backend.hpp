@@ -61,6 +61,11 @@ namespace Soundux
 
             virtual std::vector<std::shared_ptr<PlaybackApp>> getPlaybackApps() = 0;
             virtual std::vector<std::shared_ptr<RecordingApp>> getRecordingApps() = 0;
+            //* What a call has to choose as its microphone to hear the sounds; nothing where it needn't
+            virtual std::string callMicrophone()
+            {
+                return {};
+            }
         };
     } // namespace Objects
 } // namespace Soundux

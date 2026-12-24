@@ -7,492 +7,579 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: hoeensoundboard/dialogs.py:31
+#: ../build-aux/windows/texts.py:17 hoeensoundboard/main.py:50
+#: hoeensoundboard/main.py:656
+msgid "Sound Board"
+msgstr "Tablica dźwięków"
+
+#: ../build-aux/windows/texts.py:18
+msgid "Virtual Microphone (VB-CABLE)"
+msgstr "Wirtualny mikrofon (VB-CABLE)"
+
+#: ../build-aux/windows/texts.py:19
+msgid "So that others hear your sounds in Discord and other apps. Made by VB-Audio (www.vb-cable.com), donations welcome. Windows asks for permission."
+msgstr "Aby inni słyszeli twoje dźwięki w Discordzie i innych aplikacjach. Autor: VB-Audio (www.vb-cable.com), darowizny mile widziane. Windows zapyta o zgodę."
+
+#: ../build-aux/windows/texts.py:21 hoeensoundboard/dialogs.py:322
+msgid "Installing the Virtual Microphone…"
+msgstr "Instalowanie wirtualnego mikrofonu…"
+
+#: ../build-aux/windows/texts.py:22
+msgid "Remove the virtual microphone (VB-CABLE) too? Other programs may use it as well."
+msgstr "Usunąć też wirtualny mikrofon (VB-CABLE)? Mogą go używać także inne programy."
+
+#: hoeensoundboard/dialogs.py:32
 msgid "Press the keys: with Ctrl, Alt or Super, or a function or number pad key."
 msgstr "Naciśnij klawisze: z Ctrl, Alt lub Super albo klawisz funkcyjny lub z klawiatury numerycznej."
 
-#: hoeensoundboard/dialogs.py:44 hoeensoundboard/dialogs.py:185
-#: hoeensoundboard/main.py:536
+#: hoeensoundboard/dialogs.py:45 hoeensoundboard/dialogs.py:186
+#: hoeensoundboard/main.py:571
 msgid "Cancel"
 msgstr "Anuluj"
 
-#: hoeensoundboard/dialogs.py:45 hoeensoundboard/main.py:358
+#: hoeensoundboard/dialogs.py:46 hoeensoundboard/main.py:387
 msgid "Remove"
 msgstr "Usuń"
 
-#: hoeensoundboard/dialogs.py:46
+#: hoeensoundboard/dialogs.py:47
 msgid "Set"
 msgstr "Ustaw"
 
-#: hoeensoundboard/dialogs.py:86
+#: hoeensoundboard/dialogs.py:87
 msgid "This key alone would no longer type anything: add Ctrl, Alt or Super."
 msgstr "Sam ten klawisz nic by już nie wpisywał: dodaj Ctrl, Alt lub Super."
 
-#: hoeensoundboard/dialogs.py:98
+#: hoeensoundboard/dialogs.py:99
 #, python-brace-format
 msgid "Now plays “{sound}”: it loses this shortcut."
 msgstr "Teraz odtwarza „{sound}”: straci ten skrót."
 
-#: hoeensoundboard/dialogs.py:100
+#: hoeensoundboard/dialogs.py:101
 msgid "Now stops all sounds: that loses this shortcut."
 msgstr "Teraz zatrzymuje wszystkie dźwięki: ta funkcja straci ten skrót."
 
-#: hoeensoundboard/dialogs.py:110
+#: hoeensoundboard/dialogs.py:111
 msgid "Where it plays, and how loud."
 msgstr "Gdzie go słychać i jak głośno."
 
-#: hoeensoundboard/dialogs.py:116
+#: hoeensoundboard/dialogs.py:117
 msgid "On My Speakers"
 msgstr "Na moich głośnikach"
 
-#: hoeensoundboard/dialogs.py:117
+#: hoeensoundboard/dialogs.py:118
 #, python-brace-format
 msgid "In {app}"
 msgstr "W {app}"
 
-#: hoeensoundboard/dialogs.py:118
+#: hoeensoundboard/dialogs.py:119
 msgid "In the App"
 msgstr "W aplikacji"
 
-#: hoeensoundboard/dialogs.py:118
+#: hoeensoundboard/dialogs.py:119
 msgid "In the Apps"
 msgstr "W aplikacjach"
 
-#: hoeensoundboard/dialogs.py:121
+#: hoeensoundboard/dialogs.py:122
 msgid "Done"
 msgstr "Gotowe"
 
-#: hoeensoundboard/dialogs.py:132
+#: hoeensoundboard/dialogs.py:133
 msgid "The Board’s Volume Again"
 msgstr "Znów głośność ogólna"
 
-#: hoeensoundboard/dialogs.py:136
+#: hoeensoundboard/dialogs.py:137
 msgid "Volume"
 msgstr "Głośność"
 
-#: hoeensoundboard/dialogs.py:178
+#: hoeensoundboard/dialogs.py:179
 msgid "Sound from a Link"
 msgstr "Dźwięk z linku"
 
-#: hoeensoundboard/dialogs.py:178
+#: hoeensoundboard/dialogs.py:179
 msgid "The sound of a video, saved as MP3 in this folder."
 msgstr "Dźwięk z filmu, zapisany jako MP3 w tym folderze."
 
-#: hoeensoundboard/dialogs.py:186
+#: hoeensoundboard/dialogs.py:187
 msgid "Download"
 msgstr "Pobierz"
 
-#: hoeensoundboard/dialogs.py:207
+#: hoeensoundboard/dialogs.py:208
 msgid "Downloading…"
 msgstr "Pobieranie…"
 
-#: hoeensoundboard/dialogs.py:216
+#: hoeensoundboard/dialogs.py:217
 msgid "Downloaded"
 msgstr "Pobrano"
 
-#: hoeensoundboard/dialogs.py:219 hoeensoundboard/update.py:121
+#: hoeensoundboard/dialogs.py:220 hoeensoundboard/update.py:126
 msgid "The download failed"
 msgstr "Pobieranie nie powiodło się"
 
-#: hoeensoundboard/dialogs.py:225 hoeensoundboard/main.py:178
+#: hoeensoundboard/dialogs.py:228
+msgid "Microphone for Calls"
+msgstr "Mikrofon do rozmów"
+
+#: hoeensoundboard/dialogs.py:277
+#, python-brace-format
+msgid "{cable} by {maker}, donations welcome"
+msgstr "{cable} od {maker}, darowizny mile widziane"
+
+#: hoeensoundboard/dialogs.py:283
+msgid "Choose This Microphone"
+msgstr "Wybierz ten mikrofon"
+
+#: hoeensoundboard/dialogs.py:284
+msgid "For others to hear your sounds, the app you talk in (Discord, a game…) has to use this microphone:"
+msgstr "Aby inni słyszeli twoje dźwięki, aplikacja, w której rozmawiasz (Discord, gra…), musi używać tego mikrofonu:"
+
+#: hoeensoundboard/dialogs.py:290
+msgid "Settings → Voice & Video → Input Device"
+msgstr "Ustawienia → Głos i wideo → Urządzenie wejściowe"
+
+#: hoeensoundboard/dialogs.py:291
+msgid "Other apps and games"
+msgstr "Inne aplikacje i gry"
+
+#: hoeensoundboard/dialogs.py:291
+msgid "Settings → Audio or Voice → Microphone"
+msgstr "Ustawienia → Dźwięk lub głos → Mikrofon"
+
+#: hoeensoundboard/dialogs.py:297
+msgid "Your own voice goes with it. Turn off the noise suppression in that app (Krisp in Discord): it takes the sounds out. The one in the settings here leaves them."
+msgstr "Twój głos jest dołączany. Wyłącz tłumienie szumów w tej aplikacji (Krisp w Discordzie): usuwa ono dźwięki. To w ustawieniach tutaj ich nie rusza."
+
+#: hoeensoundboard/dialogs.py:299 hoeensoundboard/dialogs.py:305
+msgid "Got It"
+msgstr "Rozumiem"
+
+#: hoeensoundboard/dialogs.py:303
+msgid "Restart the Computer"
+msgstr "Uruchom komputer ponownie"
+
+#: hoeensoundboard/dialogs.py:304
+msgid "The virtual microphone is installed. It is there after the next start of the computer."
+msgstr "Wirtualny mikrofon jest zainstalowany. Pojawi się po następnym uruchomieniu komputera."
+
+#: hoeensoundboard/dialogs.py:307
+msgid "So That Others Hear Your Sounds"
+msgstr "Aby inni słyszeli twoje dźwięki"
+
+#: hoeensoundboard/dialogs.py:308
+msgid "Apps like Discord only listen to a microphone. A virtual one takes your sounds and your voice there. Without it the sounds play on your speakers only."
+msgstr "Aplikacje takie jak Discord słuchają tylko mikrofonu. Wirtualny mikrofon przekazuje tam twoje dźwięki i głos. Bez niego dźwięki słychać tylko w twoich głośnikach."
+
+#: hoeensoundboard/dialogs.py:311
+msgid "Windows asks for permission, because it is a driver."
+msgstr "Windows zapyta o zgodę, bo to sterownik."
+
+#: hoeensoundboard/dialogs.py:312
+msgid "Install Virtual Microphone"
+msgstr "Zainstaluj wirtualny mikrofon"
+
+#: hoeensoundboard/dialogs.py:314
+#, python-brace-format
+msgid "Get {cable}"
+msgstr "Pobierz {cable}"
+
+#: hoeensoundboard/dialogs.py:336 hoeensoundboard/main.py:183
 msgid "Settings"
 msgstr "Ustawienia"
 
-#: hoeensoundboard/dialogs.py:230 hoeensoundboard/main.py:82
+#: hoeensoundboard/dialogs.py:341 hoeensoundboard/main.py:84
 msgid "Folders"
 msgstr "Foldery"
 
-#: hoeensoundboard/dialogs.py:230
+#: hoeensoundboard/dialogs.py:341
 msgid "Those that are on show up on the board."
 msgstr "Włączone foldery są widoczne na tablicy."
 
-#: hoeensoundboard/dialogs.py:237
+#: hoeensoundboard/dialogs.py:348
 msgid "Playing"
 msgstr "Odtwarzanie"
 
-#: hoeensoundboard/dialogs.py:238
+#: hoeensoundboard/dialogs.py:349
 msgid "Off: a new sound ends the one before"
 msgstr "Wyłączone: nowy dźwięk kończy poprzedni"
 
-#: hoeensoundboard/dialogs.py:238
+#: hoeensoundboard/dialogs.py:349
 msgid "Several Sounds at Once"
 msgstr "Kilka dźwięków naraz"
 
-#: hoeensoundboard/dialogs.py:240
+#: hoeensoundboard/dialogs.py:351
 msgid "One Volume for Both"
 msgstr "Jedna głośność dla obu"
 
-#: hoeensoundboard/dialogs.py:240
+#: hoeensoundboard/dialogs.py:351
 msgid "The speakers and the app"
 msgstr "Głośniki i aplikacja"
 
-#: hoeensoundboard/dialogs.py:242
+#: hoeensoundboard/dialogs.py:353
 msgid "Several Apps"
 msgstr "Kilka aplikacji"
 
-#: hoeensoundboard/dialogs.py:242
+#: hoeensoundboard/dialogs.py:353
 msgid "The sounds can go into more than one app"
 msgstr "Dźwięki mogą trafiać do więcej niż jednej aplikacji"
 
-#: hoeensoundboard/dialogs.py:247 hoeensoundboard/dialogs.py:249
+#: hoeensoundboard/dialogs.py:358 hoeensoundboard/dialogs.py:360
 msgid "Shortcuts"
 msgstr "Skróty"
 
-#: hoeensoundboard/dialogs.py:248
+#: hoeensoundboard/dialogs.py:359
 msgid "They work in every window, also while this one is closed."
 msgstr "Działają w każdym oknie, także gdy to jest zamknięte."
 
-#: hoeensoundboard/dialogs.py:250
+#: hoeensoundboard/dialogs.py:361
 msgid "Only the Open Folder’s"
 msgstr "Tylko z otwartego folderu"
 
-#: hoeensoundboard/dialogs.py:251
+#: hoeensoundboard/dialogs.py:362
 msgid "The same keys can then play another sound in every folder"
 msgstr "Te same klawisze mogą wtedy w każdym folderze odtwarzać inny dźwięk"
 
-#: hoeensoundboard/dialogs.py:252 hoeensoundboard/dialogs.py:255
-#: hoeensoundboard/main.py:623
+#: hoeensoundboard/dialogs.py:363 hoeensoundboard/dialogs.py:366
+#: hoeensoundboard/main.py:657
 msgid "Stop All Sounds"
 msgstr "Zatrzymaj wszystkie dźwięki"
 
-#: hoeensoundboard/dialogs.py:260
+#: hoeensoundboard/dialogs.py:371
 msgid "Start with the Computer"
 msgstr "Uruchamiaj z komputerem"
 
-#: hoeensoundboard/dialogs.py:261
+#: hoeensoundboard/dialogs.py:372
 msgid "The shortcuts then work without opening this window first"
 msgstr "Skróty działają wtedy bez otwierania najpierw tego okna"
 
-#: hoeensoundboard/dialogs.py:267
+#: hoeensoundboard/dialogs.py:378
 msgid "General"
 msgstr "Ogólne"
 
-#: hoeensoundboard/dialogs.py:269
+#: hoeensoundboard/dialogs.py:380
 msgid "Deleted Sounds Go to the Trash"
 msgstr "Przenoś usunięte dźwięki do kosza"
 
-#: hoeensoundboard/dialogs.py:275
+#: hoeensoundboard/dialogs.py:386
 msgid "Microphone"
 msgstr "Mikrofon"
 
-#: hoeensoundboard/dialogs.py:277
+#: hoeensoundboard/dialogs.py:388
 msgid "the app"
 msgstr "aplikacja"
 
-#: hoeensoundboard/dialogs.py:278
+#: hoeensoundboard/dialogs.py:389
 #, python-brace-format
 msgid "Takes keyboard and fan out of your voice, the sounds stay whole. Turn it off in {app} then: its own removes sounds too."
 msgstr "Usuwa z głosu klawiaturę i wentylator, dźwięki pozostają w całości. Wyłącz wtedy tłumienie w tej aplikacji ({app}): ono usuwa też dźwięki."
 
-#: hoeensoundboard/dialogs.py:281
+#: hoeensoundboard/dialogs.py:392
 msgid "Send My Voice Too"
 msgstr "Wysyłaj też mój głos"
 
-#: hoeensoundboard/dialogs.py:281
+#: hoeensoundboard/dialogs.py:392
 msgid "The app hears your microphone together with the sounds"
 msgstr "Aplikacja słyszy mikrofon razem z dźwiękami"
 
-#: hoeensoundboard/dialogs.py:283 hoeensoundboard/dialogs.py:285
+#: hoeensoundboard/dialogs.py:394 hoeensoundboard/dialogs.py:396
 msgid "Noise Suppression"
 msgstr "Tłumienie szumów"
 
-#: hoeensoundboard/dialogs.py:288
+#: hoeensoundboard/dialogs.py:399
 msgid "Mute the Microphone"
 msgstr "Wycisz mikrofon"
 
-#: hoeensoundboard/dialogs.py:288
+#: hoeensoundboard/dialogs.py:399
 msgid "While a sound plays"
 msgstr "Podczas odtwarzania dźwięku"
 
-#: hoeensoundboard/dialogs.py:293
+#: hoeensoundboard/dialogs.py:404
 #, python-brace-format
 msgid "System ({language})"
 msgstr "Systemowy ({language})"
 
-#: hoeensoundboard/dialogs.py:295
+#: hoeensoundboard/dialogs.py:406
 msgid "Language"
 msgstr "Język"
 
-#: hoeensoundboard/dialogs.py:308
+#: hoeensoundboard/dialogs.py:419
 msgid "Updates"
 msgstr "Aktualizacje"
 
-#: hoeensoundboard/dialogs.py:309
+#: hoeensoundboard/dialogs.py:420
 #, python-brace-format
 msgid "Version {version}"
 msgstr "Wersja {version}"
 
-#: hoeensoundboard/dialogs.py:312
+#: hoeensoundboard/dialogs.py:423
 msgid "Updates come with the system"
 msgstr "Aktualizacje przychodzą z systemem"
 
-#: hoeensoundboard/dialogs.py:319
+#: hoeensoundboard/dialogs.py:430
 msgid "Check Now"
 msgstr "Sprawdź teraz"
 
-#: hoeensoundboard/dialogs.py:319 hoeensoundboard/main.py:595
+#: hoeensoundboard/dialogs.py:430 hoeensoundboard/main.py:629
 msgid "Update"
 msgstr "Aktualizuj"
 
-#: hoeensoundboard/dialogs.py:321
+#: hoeensoundboard/dialogs.py:432
 msgid "Checking…"
 msgstr "Sprawdzanie…"
 
-#: hoeensoundboard/dialogs.py:322 hoeensoundboard/main.py:593
+#: hoeensoundboard/dialogs.py:433 hoeensoundboard/main.py:627
 #, python-brace-format
 msgid "Version {version} is available"
 msgstr "Dostępna jest wersja {version}"
 
-#: hoeensoundboard/dialogs.py:323
+#: hoeensoundboard/dialogs.py:434
 msgid "Up to date"
 msgstr "Aktualna"
 
-#: hoeensoundboard/dialogs.py:328
+#: hoeensoundboard/dialogs.py:439
 msgid "Check for Updates Automatically"
 msgstr "Automatycznie sprawdzaj aktualizacje"
 
-#: hoeensoundboard/dialogs.py:329
+#: hoeensoundboard/dialogs.py:440
 msgid "Once a day, on GitHub"
 msgstr "Raz dziennie, na GitHubie"
 
-#: hoeensoundboard/dialogs.py:346
+#: hoeensoundboard/dialogs.py:457
 msgid "Add Folders…"
 msgstr "Dodaj foldery…"
 
-#: hoeensoundboard/dialogs.py:358
+#: hoeensoundboard/dialogs.py:469
 msgid "not there now"
 msgstr "teraz niedostępny"
 
-#: hoeensoundboard/dialogs.py:361
+#: hoeensoundboard/dialogs.py:472
 msgid "Remove from This List"
 msgstr "Usuń z tej listy"
 
-#: hoeensoundboard/dialogs.py:388
+#: hoeensoundboard/dialogs.py:499
 msgid "The noise suppression could not be changed"
 msgstr "Nie można zmienić tłumienia szumów"
 
-#: hoeensoundboard/dialogs.py:393
+#: hoeensoundboard/dialogs.py:504
 msgid "Set…"
 msgstr "Ustaw…"
 
-#: hoeensoundboard/main.py:27
+#: hoeensoundboard/main.py:29
 msgid "Name A–Z"
 msgstr "Nazwa A–Z"
 
-#: hoeensoundboard/main.py:27
+#: hoeensoundboard/main.py:29
 msgid "Name Z–A"
 msgstr "Nazwa Z–A"
 
-#: hoeensoundboard/main.py:27
+#: hoeensoundboard/main.py:29
 msgid "Newest First"
 msgstr "Od najnowszych"
 
-#: hoeensoundboard/main.py:27
+#: hoeensoundboard/main.py:29
 msgid "Oldest First"
 msgstr "Od najstarszych"
 
-#: hoeensoundboard/main.py:48 hoeensoundboard/main.py:622
-msgid "Sound Board"
-msgstr "Tablica dźwięków"
-
-#: hoeensoundboard/main.py:63 hoeensoundboard/main.py:229
+#: hoeensoundboard/main.py:65 hoeensoundboard/main.py:255
 msgid "Search"
 msgstr "Szukaj"
 
-#: hoeensoundboard/main.py:73
+#: hoeensoundboard/main.py:75
 msgid "Add Folder"
 msgstr "Dodaj folder"
 
-#: hoeensoundboard/main.py:87
+#: hoeensoundboard/main.py:89
 msgid "More"
 msgstr "Więcej"
 
-#: hoeensoundboard/main.py:91
+#: hoeensoundboard/main.py:93
 msgid "Stop All Sounds (Ctrl+.)"
 msgstr "Zatrzymaj wszystkie dźwięki (Ctrl+.)"
 
-#: hoeensoundboard/main.py:108
+#: hoeensoundboard/main.py:110
 msgid "Open Folder"
 msgstr "Otwórz folder"
 
-#: hoeensoundboard/main.py:171 hoeensoundboard/main.py:269
+#: hoeensoundboard/main.py:174 hoeensoundboard/main.py:295
 msgid "Add Sounds…"
 msgstr "Dodaj dźwięki…"
 
-#: hoeensoundboard/main.py:173
+#: hoeensoundboard/main.py:176
 msgid "Sound from a Link…"
 msgstr "Dźwięk z linku…"
 
-#: hoeensoundboard/main.py:174
+#: hoeensoundboard/main.py:177
 msgid "Open Folder in Files"
 msgstr "Otwórz folder w Plikach"
 
-#: hoeensoundboard/main.py:175 hoeensoundboard/main.py:356
+#: hoeensoundboard/main.py:178 hoeensoundboard/main.py:385
 msgid "Look for New Sounds"
 msgstr "Szukaj nowych dźwięków"
 
-#: hoeensoundboard/main.py:207 hoeensoundboard/main.py:233
+#: hoeensoundboard/main.py:182
+msgid "Microphone for Calls…"
+msgstr "Mikrofon do rozmów…"
+
+#: hoeensoundboard/main.py:233 hoeensoundboard/main.py:259
 msgid "Favorites"
 msgstr "Ulubione"
 
-#: hoeensoundboard/main.py:244
+#: hoeensoundboard/main.py:270
 msgid "As Pads"
 msgstr "Jako kafelki"
 
-#: hoeensoundboard/main.py:244
+#: hoeensoundboard/main.py:270
 msgid "As a List"
 msgstr "Jako lista"
 
-#: hoeensoundboard/main.py:269
+#: hoeensoundboard/main.py:295
 msgid "Add Folder…"
 msgstr "Dodaj folder…"
 
-#: hoeensoundboard/main.py:273
+#: hoeensoundboard/main.py:299
 msgid "No Sounds Found"
 msgstr "Nie znaleziono dźwięków"
 
-#: hoeensoundboard/main.py:273
+#: hoeensoundboard/main.py:299
 msgid "No sound in your folders has this name."
 msgstr "Żaden dźwięk w twoich folderach nie ma takiej nazwy."
 
-#: hoeensoundboard/main.py:275
+#: hoeensoundboard/main.py:301
 msgid "Add one with sounds (MP3, WAV or FLAC), or turn one on in the settings."
 msgstr "Dodaj folder z dźwiękami (MP3, WAV lub FLAC) albo włącz któryś w ustawieniach."
 
-#: hoeensoundboard/main.py:275
+#: hoeensoundboard/main.py:301
 msgid "No Folder"
 msgstr "Brak folderu"
 
-#: hoeensoundboard/main.py:277
+#: hoeensoundboard/main.py:303
 msgid "Add one with sounds (MP3, WAV or FLAC). Its subfolders are added too."
 msgstr "Dodaj folder z dźwiękami (MP3, WAV lub FLAC). Podfoldery też zostaną dodane."
 
-#: hoeensoundboard/main.py:279
+#: hoeensoundboard/main.py:305
 msgid "Choose some (MP3, WAV or FLAC), or drop them here: they are copied into this folder."
 msgstr "Wybierz jakieś (MP3, WAV lub FLAC) albo upuść je tutaj: zostaną skopiowane do tego folderu."
 
-#: hoeensoundboard/main.py:279
+#: hoeensoundboard/main.py:305
 msgid "No Sounds Yet"
 msgstr "Jeszcze nie ma dźwięków"
 
-#: hoeensoundboard/main.py:281
+#: hoeensoundboard/main.py:307
 msgid "No Favorites"
 msgstr "Brak ulubionych"
 
-#: hoeensoundboard/main.py:281
+#: hoeensoundboard/main.py:307
 msgid "Right-click a sound to add it to the favorites."
 msgstr "Kliknij dźwięk prawym przyciskiem, aby dodać go do ulubionych."
 
-#: hoeensoundboard/main.py:350
+#: hoeensoundboard/main.py:379
 msgid "Move Down"
 msgstr "Przesuń w dół"
 
-#: hoeensoundboard/main.py:350
+#: hoeensoundboard/main.py:379
 msgid "Move Up"
 msgstr "Przesuń w górę"
 
-#: hoeensoundboard/main.py:355
+#: hoeensoundboard/main.py:384
 msgid "Open in Files"
 msgstr "Otwórz w Plikach"
 
-#: hoeensoundboard/main.py:357
+#: hoeensoundboard/main.py:386
 msgid "Turn Off"
 msgstr "Wyłącz"
 
-#: hoeensoundboard/main.py:363
+#: hoeensoundboard/main.py:392
 #, python-brace-format
 msgid "“{folder}” is off, turn it on again in the settings"
 msgstr "„{folder}” jest wyłączony, włącz go ponownie w ustawieniach"
 
-#: hoeensoundboard/main.py:380
+#: hoeensoundboard/main.py:409
 #, python-brace-format
 msgid "“{folder}” removed, its files are still there"
 msgstr "„{folder}” usunięto, jego pliki nadal tam są"
 
-#: hoeensoundboard/main.py:383
+#: hoeensoundboard/main.py:412
 msgid "Add Folders with Sounds"
 msgstr "Dodaj foldery z dźwiękami"
 
-#: hoeensoundboard/main.py:410
+#: hoeensoundboard/main.py:439
 msgid "On the board already"
 msgstr "Już jest na tablicy"
 
-#: hoeensoundboard/main.py:449
+#: hoeensoundboard/main.py:478
 msgid "Only MP3, WAV and FLAC files can be played"
 msgstr "Można odtwarzać tylko pliki MP3, WAV i FLAC"
 
-#: hoeensoundboard/main.py:449
+#: hoeensoundboard/main.py:478
 msgid "Open a folder first"
 msgstr "Najpierw otwórz folder"
 
-#: hoeensoundboard/main.py:459
+#: hoeensoundboard/main.py:488
 msgid "Sounds (MP3, WAV, FLAC)"
 msgstr "Dźwięki (MP3, WAV, FLAC)"
 
-#: hoeensoundboard/main.py:464
+#: hoeensoundboard/main.py:493
 msgid "Add"
 msgstr "Dodaj"
 
-#: hoeensoundboard/main.py:464
+#: hoeensoundboard/main.py:493
 msgid "Add Sounds"
 msgstr "Dodaj dźwięki"
 
-#: hoeensoundboard/main.py:487
+#: hoeensoundboard/main.py:515
 #, python-brace-format
 msgid "“{sound}” is in the folder already"
 msgstr "„{sound}” już jest w folderze"
 
-#: hoeensoundboard/main.py:534
+#: hoeensoundboard/main.py:569
 #, python-brace-format
 msgid "Delete “{sound}”?"
 msgstr "Usunąć „{sound}”?"
 
-#: hoeensoundboard/main.py:535
+#: hoeensoundboard/main.py:570
 msgid "Its file goes to the trash."
 msgstr "Plik trafi do kosza."
 
-#: hoeensoundboard/main.py:535
+#: hoeensoundboard/main.py:570
 msgid "Its file is deleted for good."
 msgstr "Plik zostanie trwale usunięty."
 
-#: hoeensoundboard/main.py:537
+#: hoeensoundboard/main.py:572
 msgid "Delete"
 msgstr "Usuń"
 
-#: hoeensoundboard/main.py:566
+#: hoeensoundboard/main.py:601
 msgid "The shortcuts are turned off in GNOME Shell"
 msgstr "Skróty są wyłączone w GNOME Shell"
 
-#: hoeensoundboard/main.py:567
+#: hoeensoundboard/main.py:602
 msgid "Turn On"
 msgstr "Włącz"
 
-#: hoeensoundboard/main.py:569
+#: hoeensoundboard/main.py:604
 msgid "Log out and back in once, then the shortcuts work"
 msgstr "Wyloguj się i zaloguj ponownie, a skróty będą działać"
 
-#: hoeensoundboard/main.py:572
+#: hoeensoundboard/main.py:607
 msgid "For the shortcuts GNOME needs a small extension"
 msgstr "Do skrótów GNOME potrzebuje małego rozszerzenia"
 
-#: hoeensoundboard/main.py:573
+#: hoeensoundboard/main.py:608
 msgid "Install"
 msgstr "Zainstaluj"
 
-#: hoeensoundboard/main.py:589
+#: hoeensoundboard/main.py:623
 #, python-brace-format
 msgid "Downloading the update… {percent} %"
 msgstr "Pobieranie aktualizacji… {percent} %"
 
-#: hoeensoundboard/main.py:591
+#: hoeensoundboard/main.py:625
 msgid "Installing the update…"
 msgstr "Instalowanie aktualizacji…"
 
-#: hoeensoundboard/main.py:622
+#: hoeensoundboard/main.py:656
 msgid "Open Sound Board"
 msgstr "Otwórz tablicę dźwięków"
 
-#: hoeensoundboard/main.py:623
+#: hoeensoundboard/main.py:657
 msgid "Quit"
 msgstr "Zakończ"
 
@@ -520,51 +607,53 @@ msgstr "Odtwórz"
 msgid "The app that hears the sounds"
 msgstr "Aplikacja, która słyszy dźwięki"
 
-#: hoeensoundboard/player.py:85
+#: hoeensoundboard/player.py:100
 msgid "Speakers Only"
 msgstr "Tylko głośniki"
 
-#: hoeensoundboard/player.py:125 hoeensoundboard/player.py:148
+#: hoeensoundboard/player.py:140 hoeensoundboard/player.py:163
 msgid "Play the Sounds Into"
 msgstr "Odtwarzaj dźwięki w"
 
-#: hoeensoundboard/player.py:128
+#: hoeensoundboard/player.py:143
 #, python-brace-format
 msgid "{app} (not recording now)"
 msgstr "{app} (teraz nie nagrywa)"
 
-#: hoeensoundboard/player.py:135
+#: hoeensoundboard/player.py:150
 msgid "Apps show up here while they use the microphone: join a call first."
 msgstr "Aplikacje pojawiają się tu, gdy używają mikrofonu: najpierw dołącz do rozmowy."
 
-#: hoeensoundboard/player.py:139
+#: hoeensoundboard/player.py:154
 msgid "Also Send the Sound Of"
 msgstr "Wysyłaj też dźwięk z"
 
-#: hoeensoundboard/player.py:154
+#: hoeensoundboard/player.py:169
 #, python-brace-format
 msgid "In the app (Discord…) choose “{microphone}” as the microphone. Your voice goes with it."
 msgstr "W aplikacji (Discord…) wybierz „{microphone}” jako mikrofon. Twój głos jest dołączany."
 
-#: hoeensoundboard/player.py:157
-#, python-brace-format
-msgid "For the sounds to reach a call, this computer needs a virtual cable. {cable} is free."
-msgstr "Aby dźwięki trafiały do rozmowy, ten komputer potrzebuje wirtualnego kabla. {cable} jest bezpłatny."
+#: hoeensoundboard/player.py:172
+msgid "For the sounds to reach a call, this computer needs a virtual microphone."
+msgstr "Aby dźwięki trafiały do rozmowy, ten komputer potrzebuje wirtualnego mikrofonu."
 
-#: hoeensoundboard/player.py:159
-#, python-brace-format
-msgid "Get {cable}"
-msgstr "Pobierz {cable}"
+#: hoeensoundboard/player.py:173
+msgid "How It Works"
+msgstr "Jak to działa"
 
-#: hoeensoundboard/player.py:193
+#: hoeensoundboard/player.py:173
+msgid "Set Up…"
+msgstr "Skonfiguruj…"
+
+#: hoeensoundboard/player.py:207
 msgid "Volume on the speakers"
 msgstr "Głośność na głośnikach"
 
-#: hoeensoundboard/player.py:194
+#: hoeensoundboard/player.py:208
 msgid "Volume in the app"
 msgstr "Głośność w aplikacji"
 
-#: hoeensoundboard/player.py:195
+#: hoeensoundboard/player.py:209
 msgid "On the speakers"
 msgstr "Na głośnikach"
 
@@ -686,15 +775,15 @@ msgstr "Usuń…"
 msgid "Show in Files"
 msgstr "Pokaż w Plikach"
 
-#: hoeensoundboard/update.py:72
+#: hoeensoundboard/update.py:77
 msgid "GitHub can’t be reached"
 msgstr "Nie można połączyć się z GitHubem"
 
-#: hoeensoundboard/update.py:93 hoeensoundboard/update.py:126
+#: hoeensoundboard/update.py:98 hoeensoundboard/update.py:131
 msgid "The update can’t be verified"
 msgstr "Nie można zweryfikować aktualizacji"
 
-#: hoeensoundboard/update.py:114
+#: hoeensoundboard/update.py:119
 msgid "The update could not be installed"
 msgstr "Nie można zainstalować aktualizacji"
 

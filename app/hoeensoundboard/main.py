@@ -16,8 +16,8 @@ gi.require_version('Gtk', '4.0')
 gi.require_version('Adw', '1')
 from gi.repository import Adw, Gdk, Gio, GLib, GObject, Gtk, Pango  # noqa: E402
 
-from . import system  # noqa: E402
-from .dialogs import LinkDialog, Settings, ShortcutDialog, VolumeDialog  # noqa: E402
+from . import look, system  # noqa: E402
+from .dialogs import LinkDialog, MicrophoneHelp, Settings, ShortcutDialog, VolumeDialog  # noqa: E402
 from .player import Player  # noqa: E402
 from .service import NOT_RECORDING, Board  # noqa: E402
 from .tile import SoundTile, popup_menu  # noqa: E402
@@ -145,6 +145,7 @@ class SoundBoardWindow(Adw.ApplicationWindow):
                 ('switch-view', self.switch_view, None), ('refresh', self.refresh, ['F5', '<Control>r']),
                 ('settings', lambda: Settings(self).present(self), ['<Control>comma']),
                 ('link', self.from_link, None), ('open-folder', self.open_folder, None),
+                ('microphone', self._microphone, None),
                 ('search', self._search, ['<Control>f']), ('shortcuts-on', None, None)):
             if function:
                 action = Gio.SimpleAction.new(name, None)
@@ -165,7 +166,7 @@ class SoundBoardWindow(Adw.ApplicationWindow):
             self.updates.connect('installed', lambda *_a: app.restart())]
         self._show_update()
         self.connect('close-request', self._closing)
-        self.connect('notify::is-active', lambda *_a: self.is_active() and self._check_shortcuts())
+        self.connect('notify::is-active', lambda *_a: self.is_active() and self._back())
         board.reload()
 
     def _menu(self):
@@ -177,10 +178,32 @@ class SoundBoardWindow(Adw.ApplicationWindow):
         sounds.append(_('Look for New Sounds'), 'win.refresh')
         for name, mode in SORTS:
             sort.append(_(name), f'win.sort({mode})')
+        if system.CABLE:
+            rest.append(_('Microphone for Calls…'), 'win.microphone')
         rest.append(_('Settings'), 'win.settings')
         for section in (sounds, sort, rest):
             menu.append_section(None, section)
         return menu
+
+    # ---------- the microphone that a call has to choose (Windows, macOS) ----------
+
+    def _microphone(self):
+        MicrophoneHelp(self).present(self)
+
+    def _back(self):
+        """The window has the focus again: what may have changed outside of it"""
+        self._check_shortcuts()
+        self.player.output.look_for_microphone()
+
+    def _tell_of_microphone(self):
+        """Once, by itself: that there is none yet, or which one to choose"""
+        def got(microphone):
+            news = 'there' if microphone else 'missing'
+            if text.saved().get('microphoneTold') not in (news, 'there') and not self.get_visible_dialog():
+                text.save(microphoneTold=news)
+                self._microphone()
+        if system.CABLE:
+            self.board.call('getCallMicrophone', then=got)
 
     # ---------- the state ----------
 
@@ -198,6 +221,7 @@ class SoundBoardWindow(Adw.ApplicationWindow):
             self.favorites_open = self.board.state['isOnFavorites']
             # what came into the folders while this window was closed
             GLib.idle_add(lambda: self.refresh() or GLib.SOURCE_REMOVE)
+            GLib.timeout_add(600, lambda: self._tell_of_microphone() or GLib.SOURCE_REMOVE)
         self._watch()
         self._fill_folders()
         self._fill()
@@ -662,9 +686,7 @@ class SoundBoardApp(Adw.Application):
             self.board.connect('present', lambda *_a: self.activate())
             self.board.connect('gone', lambda *_a: self.quit())
         self.speak()
-        if system.MACOS:
-            # else cairo cuts off the top row of small letters there
-            Gtk.Settings.get_default().set_properties(gtk_font_rendering=Gtk.FontRendering.MANUAL, gtk_hint_font_metrics=True)
+        look.apply()
         css = Gtk.CssProvider()
         css.load_from_path(os.path.join(HERE, 'style.css'))
         # above the MacTahoe theme, which comes as the user's own gtk.css (that has the priority USER)

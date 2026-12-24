@@ -17,3 +17,8 @@ RUN pacman-key --gpgdir /etc/pacman.d/msys2-gnupg --init \
         mingw-w64-ucrt-x86_64-gtk4 mingw-w64-ucrt-x86_64-libadwaita mingw-w64-ucrt-x86_64-python-gobject \
         mingw-w64-ucrt-x86_64-rnnoise mingw-w64-ucrt-x86_64-nsis \
  && rm -rf /win/var/cache /var/cache/pacman/pkg/*
+# VB-CABLE by VB-Audio (www.vb-cable.com, donationware), as its maker gives it out. It may go along with other programs and
+# their installers: https://vb-audio.com/Services/licensing.htm, "VB-CABLE Distribution with another product"
+RUN curl -fsSL -o /tmp/vb-cable.zip https://download.vb-audio.com/Download_CABLE/VBCABLE_Driver_Pack46.zip \
+ && echo "bc44e8974191a5a2427d6c979e2dab08dbb09925f3f435dfa2f0ba3e45b6eb90  /tmp/vb-cable.zip" | sha256sum -c \
+ && mkdir /win/vb-cable && bsdtar -xf /tmp/vb-cable.zip -C /win/vb-cable && rm /tmp/vb-cable.zip

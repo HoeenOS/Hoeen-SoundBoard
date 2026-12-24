@@ -8,7 +8,7 @@ to=${1:?a folder, or --update}
 cd "$(dirname "$0")"
 if [ "$to" = --update ]; then
     (cd ../app && xgettext --language=Python --from-code=UTF-8 --keyword=_ --keyword=N_ --no-wrap --sort-by-file \
-        --package-name=hoeen-soundboard --output=../po/hoeen-soundboard.pot hoeensoundboard/*.py)
+        --package-name=hoeen-soundboard --output=../po/hoeen-soundboard.pot hoeensoundboard/*.py ../build-aux/windows/texts.py)
     sed -i '/^"POT-Creation-Date/d' hoeen-soundboard.pot
     for po in *.po; do
         [ -f "$po" ] && msgmerge --quiet --update --backup=none --no-wrap --no-fuzzy-matching "$po" hoeen-soundboard.pot

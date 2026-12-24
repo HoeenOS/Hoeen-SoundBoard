@@ -1,6 +1,6 @@
 """The bar below the board: what plays (position, repeat, pause, stop), the two volumes and the app that hears it."""
 
-from gi.repository import Gio, GLib, Gtk, Pango
+from gi.repository import GLib, Gtk, Pango
 
 from . import system
 from .text import _
@@ -79,10 +79,25 @@ class OutputButton(Gtk.MenuButton):
         self.box.add_css_class('outputs')
         self.set_popover(Gtk.Popover(child=self.box))
         self.connect('notify::active', lambda *_a: self.get_active() and self.fill())
+        self.microphone = ''        # Windows, macOS: what a call has to choose to hear the sounds
+        self.look_for_microphone()
+
+    def look_for_microphone(self):
+        def got(name):
+            self.microphone = name
+            # the service has chosen it by itself, the first one there is
+            if name and not self.board.settings.get('outputs'):
+                self.board.reload()
+            self.show_outputs()
+        if system.CABLE:
+            self.board.call('getCallMicrophone', then=got)
 
     def show_outputs(self):
         outputs = self.board.settings.get('outputs', [])
-        self.name.set_label(', '.join(outputs) if outputs else _('Speakers Only'))
+        name = ', '.join(outputs)
+        if system.CABLE:
+            name = outputs and self.microphone.split(' (')[0]
+        self.name.set_label(name or _('Speakers Only'))
         self.changed(outputs)
 
     def fill(self):
@@ -152,13 +167,12 @@ class OutputButton(Gtk.MenuButton):
             self.box.append(check)
         if cables:
             self._hint(_('In the app (Discord…) choose “{microphone}” as the microphone. Your voice goes with it.').format(
-                microphone=system.CABLE_MICROPHONE))
-            return
-        self._hint(_('For the sounds to reach a call, this computer needs a virtual cable. {cable} is free.').format(
-            cable=system.CABLE_NAME))
-        get = Gtk.Button(label=_('Get {cable}').format(cable=system.CABLE_NAME), margin_top=4)
-        get.connect('clicked', lambda *_a: Gio.AppInfo.launch_default_for_uri(system.CABLE_PAGE, None))
-        self.box.append(get)
+                microphone=self.microphone))
+        else:
+            self._hint(_('For the sounds to reach a call, this computer needs a virtual microphone.'))
+        button = Gtk.Button(label=_('How It Works') if cables else _('Set Up…'), margin_top=4)
+        button.connect('clicked', lambda *_a: (self.popdown(), self.activate_action('win.microphone')))
+        self.box.append(button)
 
     def _choose(self, check, app):
         chosen = [other for other in self.board.settings.get('outputs', []) if other != app]

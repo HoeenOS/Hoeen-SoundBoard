@@ -20,6 +20,7 @@ namespace Soundux::Objects
         std::atomic<bool> muted = false;
 
         bool setup() override;
+        bool chooseFirst();
         void startFeed();
         void stopFeed();
 
@@ -50,5 +51,6 @@ namespace Soundux::Objects
 
         std::vector<std::shared_ptr<PlaybackApp>> getPlaybackApps() override;
         std::vector<std::shared_ptr<RecordingApp>> getRecordingApps() override;
+        std::string callMicrophone() override;
     };
 } // namespace Soundux::Objects

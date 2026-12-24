@@ -1,9 +1,10 @@
 ; The installer, for the user alone (no administrator needed). /S: silent; /UPDATE: from the window's own update,
-; which it opens again afterwards.
+; which it opens again afterwards; /CABLE: silent, but with the virtual microphone.
 Unicode true
 !include MUI2.nsh
 !include FileFunc.nsh
 !include LogicLib.nsh
+!include Sections.nsh
 
 Name "Hoeen Sound Board"
 OutFile "${OUT}"
@@ -23,6 +24,8 @@ VIAddVersionKey FileVersion "${VERSION}"
 !define MUI_UNICON "${ICON}"
 !define MUI_FINISHPAGE_RUN "$INSTDIR\Sound Board.exe"
 
+!define MUI_COMPONENTSPAGE_SMALLDESC
+!insertmacro MUI_PAGE_COMPONENTS
 !insertmacro MUI_PAGE_DIRECTORY
 !insertmacro MUI_PAGE_INSTFILES
 !insertmacro MUI_PAGE_FINISH
@@ -44,6 +47,7 @@ VIAddVersionKey FileVersion "${VERSION}"
 !insertmacro MUI_LANGUAGE "Japanese"
 !insertmacro MUI_LANGUAGE "Korean"
 !insertmacro MUI_LANGUAGE "SimpChinese"
+!include "${TEXTS}"
 
 ; Ends the service (the window goes with it) and waits until its files are free
 !macro EndIt
@@ -68,7 +72,8 @@ VIAddVersionKey FileVersion "${VERSION}"
     RMDir /r "$INSTDIR\share"
 !macroend
 
-Section
+Section "$(SOUNDBOARD)" Board
+    SectionIn RO
     !insertmacro EndIt
     SetOutPath "$INSTDIR"
     File /r "${FILES}\*"
@@ -88,6 +93,16 @@ Section
     IntFmt $0 "0x%08X" $0
     WriteRegDWORD HKCU "${KEY}" "EstimatedSize" "$0"
 
+SectionEnd
+
+; VB-CABLE: a driver, so Windows asks for an administrator's permission. Without it the window offers it again
+Section "$(CABLE)" Cable
+    DetailPrint "$(CABLE_INSTALLS)"
+    WriteRegDWORD HKCU "Software\Hoeen\SoundBoard" "Cable" 1
+    ExecShellWait "" "$INSTDIR\bin\virtual-microphone.exe"
+SectionEnd
+
+Section -after
     ${GetParameters} $0
     ClearErrors
     ${GetOptions} $0 "/UPDATE" $1
@@ -96,7 +111,33 @@ Section
     ${EndIf}
 SectionEnd
 
+!insertmacro MUI_FUNCTION_DESCRIPTION_BEGIN
+    !insertmacro MUI_DESCRIPTION_TEXT ${Cable} "$(CABLE_ABOUT)"
+!insertmacro MUI_FUNCTION_DESCRIPTION_END
+
+Function .onInit
+    ; not where it is already, and no question of Windows' in a silent installation
+    ClearErrors
+    ReadRegStr $0 HKLM "SYSTEM\CurrentControlSet\Services\VBAudioVACMME" "ImagePath"
+    ${IfNot} ${Errors}
+        !insertmacro UnselectSection ${Cable}
+    ${EndIf}
+    ${If} ${Silent}
+        ${GetParameters} $0
+        ClearErrors
+        ${GetOptions} $0 "/CABLE" $1
+        ${If} ${Errors}
+            !insertmacro UnselectSection ${Cable}
+        ${EndIf}
+    ${EndIf}
+FunctionEnd
+
 Section Uninstall
+    ReadRegDWORD $0 HKCU "Software\Hoeen\SoundBoard" "Cable"
+    ${If} $0 == 1
+        MessageBox MB_YESNO|MB_ICONQUESTION|MB_DEFBUTTON2 "$(CABLE_REMOVE)" /SD IDNO IDNO +2
+        ExecShellWait "" "$INSTDIR\bin\virtual-microphone.exe" "/remove"
+    ${EndIf}
     !insertmacro EndIt
     Delete "$INSTDIR\Uninstall.exe"
     RMDir "$INSTDIR"

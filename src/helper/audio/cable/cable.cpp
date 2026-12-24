@@ -91,17 +91,29 @@ namespace Soundux::Objects
         {
             return false;
         }
-        //* The first cable there is hears the sounds, once: afterwards it is the user's choice
-        if (auto apps = getRecordingApps(); !apps.empty() && !Globals::gData.cableChosen)
-        {
-            Globals::gData.cableChosen = true;
-            if (Globals::gSettings.outputs.empty())
-            {
-                Globals::gSettings.outputs = {apps.front()->application};
-            }
-        }
+        chooseFirst();
         startFeed();
         return true;
+    }
+    //* The first cable there is hears the sounds, once: afterwards it is the user's choice
+    bool Cable::chooseFirst()
+    {
+        if (Globals::gData.cableChosen)
+        {
+            return false;
+        }
+        auto apps = getRecordingApps();
+        if (apps.empty())
+        {
+            return false;
+        }
+        Globals::gData.cableChosen = true;
+        if (Globals::gSettings.outputs.empty())
+        {
+            Globals::gSettings.outputs = {apps.front()->application};
+            return true;
+        }
+        return false;
     }
     void Cable::destroy()
     {
@@ -219,7 +231,8 @@ namespace Soundux::Objects
         {
             for (ma_uint32 i = 0; i < count; i++)
             {
-                if (isCable(devices[i].name))
+                //* (VB-CABLE's second one, "CABLE In 16ch", leads to the same microphone)
+                if (isCable(devices[i].name) && std::string_view(devices[i].name).find("In 16") == std::string_view::npos)
                 {
                     auto app = std::make_shared<RecordingApp>();
                     app->name = app->application = devices[i].name;
@@ -228,6 +241,44 @@ namespace Soundux::Objects
             }
         }
         return rtn;
+    }
+    std::string Cable::callMicrophone()
+    {
+        ma_device_info *devices{};
+        ma_uint32 count{};
+        if (!hasContext || ma_context_get_devices(&context, nullptr, nullptr, &devices, &count) != MA_SUCCESS)
+        {
+            return {};
+        }
+        //* It was installed while the service ran
+        if (chooseFirst())
+        {
+            startFeed();
+            if (ma_context_get_devices(&context, nullptr, nullptr, &devices, &count) != MA_SUCCESS)
+            {
+                return {};
+            }
+        }
+        //* Both ends of a cable have its name: "CABLE Input (VB-Audio Virtual Cable)" is heard at "CABLE Output (VB-Audio
+        //* Virtual Cable)", whatever the user calls it, and "BlackHole 2ch" at "BlackHole 2ch"
+        std::string cable = Globals::gSettings.outputs.empty() ? "" : Globals::gSettings.outputs.front();
+        auto from = cable.find('(');
+        cable = from == std::string::npos ? cable : cable.substr(from);
+        std::string first;
+        for (ma_uint32 i = 0; i < count; i++)
+        {
+            std::string name = devices[i].name;
+            if (!isCable(name))
+            {
+                continue;
+            }
+            if (!cable.empty() && name.find(cable) != std::string::npos)
+            {
+                return name;
+            }
+            first = first.empty() ? name : first;
+        }
+        return first;
     }
     std::shared_ptr<RecordingApp> Cable::getRecordingApp(const std::string &name)
     {

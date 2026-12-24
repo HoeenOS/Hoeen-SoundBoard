@@ -13,7 +13,7 @@ From the [newest release](https://github.com/HoeenOS/Hoeen-SoundBoard/releases/l
 
 | System | File | Install |
 |---|---|---|
-| Windows 10 and 11 | `…-windows-setup.exe` | open it; no administrator needed |
+| Windows 10 and 11 | `…-windows-setup.exe` | open it; only the virtual microphone in it needs an administrator |
 | macOS 15 and newer, Apple chips | `…-macos-arm64.dmg` | open it, pull Sound Board onto Applications |
 | Arch and its relatives | `…-arch-x86_64.pkg.tar.zst` | `sudo pacman -U FILE` |
 | Fedora, openSUSE Tumbleweed | `…-fedora-x86_64.rpm` | `sudo dnf install FILE` or `sudo zypper install FILE` |
@@ -31,14 +31,19 @@ that off.
 On Windows and macOS: into a call
 ---------------------------------
 
-There a program can't play into another one's microphone. A free virtual cable does it:
+There a program can't play into another one's microphone. A virtual microphone does it, which takes your sounds and your
+own voice into the call:
 
-1. Install [VB-CABLE](https://vb-audio.com/Cable/) (Windows) or [BlackHole 2ch](https://existential.audio/blackhole/)
-   (macOS) and restart the computer. Sound Board finds it by itself.
-2. In the call app, choose *CABLE Output* or *BlackHole 2ch* as the microphone.
+1. **Windows:** the installer brings it along (leave *Virtual Microphone* ticked). Later: *Microphone for Calls…* in the
+   menu. **macOS:** install [BlackHole 2ch](https://existential.audio/blackhole/) and restart the computer.
+2. **Choose it in the app you talk in**, in Discord under *Settings → Voice & Video → Input Device*:
+   *Hoeen Virtual Mic (VB-Audio Virtual Cable)* or *BlackHole 2ch*. Sound Board shows the name.
 
-Your own voice goes along (Sound Board plays your microphone into the cable too). On Linux nothing of this is needed:
-choose the app at the microphone button below.
+On Linux nothing of this is needed: choose the app at the microphone button below.
+
+The virtual microphone on Windows is **VB-CABLE by VB-Audio**, [www.vb-cable.com](https://www.vb-cable.com/): donationware,
+all participations are welcome. It comes unchanged, only its name in Windows' list is set after the installation. In a
+company it needs [licenses](https://vb-audio.com/Services/licensing.htm).
 
 What it does
 ------------
@@ -109,11 +114,13 @@ Build it yourself
 | `app` | the window (Python, GTK 4, libadwaita); it talks to the service over D-Bus |
 | `extension` | the shortcuts in GNOME |
 | `po` | the translations |
-| `data` | the desktop file, the icon, the D-Bus and systemd files |
+| `data` | the desktop file, the icon, the D-Bus and systemd files; `theme`: the look of the Hoeen desktop for Windows and macOS |
 | `lib` | what the service brings along, each with its license: miniaudio (six checks added for computers without speakers or a microphone), nlohmann's json, lockpp, fancypp |
 | `build-aux` | the packages: `linux` (Arch, AppImage, tar.gz), `rpm`, `windows`, `macos`; how to run each is at the top of its `build.sh` |
 
 On Arch, `./install.sh` builds and installs the package from this folder. A release: raise `VERSION`, describe it in
 `CHANGELOG.md`, push the tag `v` + version; GitHub builds every package and publishes them (`.github/workflows`).
 
-Soundux is by the Soundux team, GPL-3.0 (`LICENSE`); so is this fork.
+Soundux is by the Soundux team, GPL-3.0 (`LICENSE`); so is this fork. The look on Windows and macOS is
+[MacTahoe](https://github.com/vinceliuice/MacTahoe-gtk-theme) by vinceliuice (GPL-3.0), its font on Windows
+[Inter](https://rsms.me/inter/) by Rasmus Andersson (SIL Open Font License).
